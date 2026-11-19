@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-ink-200/70 dark:border-white/10;
+  }
+
+  body {
+    @apply bg-white text-ink-700 font-sans antialiased;
+    @apply dark:bg-ink-950 dark:text-ink-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink-900 dark:text-white;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30 text-ink-900 dark:text-white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-100 dark:bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-300 dark:bg-ink-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-500;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-ink-950;
+  }
+}
+
+@layer components {
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10
+      px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300;
+  }
+
+  .gradient-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-ink-200 bg-white shadow-card
+      dark:border-white/10 dark:bg-white/[0.03];
+  }
+
+  .glass {
+    @apply rounded-2xl border border-ink-200/80 bg-white/70 backdrop-blur-xl
+      dark:border-white/10 dark:bg-white/[0.04];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold
+      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-gradient text-white shadow-glow hover:-translate-y-0.5 hover:shadow-lift;
+  }
+
+  .btn-dark {
+    @apply btn bg-ink-900 text-white hover:-translate-y-0.5 hover:bg-ink-800
+      dark:bg-white dark:text-ink-900 dark:hover:bg-ink-100;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink-200 bg-white text-ink-800 hover:-translate-y-0.5 hover:border-brand-400
+      hover:text-brand-600 dark:border-white/15 dark:bg-white/5 dark:text-ink-100
+      dark:hover:border-brand-400/60 dark:hover:text-white;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-[13px];
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-800
+      placeholder:text-ink-400 transition focus:border-brand-500 focus:outline-none
+      focus:ring-4 focus:ring-brand-500/15
+      dark:border-white/10 dark:bg-white/[0.04] dark:text-ink-100 dark:placeholder:text-ink-500;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink-700 dark:text-ink-200;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-ink-50 px-3 py-1
+      text-xs font-medium text-ink-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-300;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0
+      after:bg-brand-gradient after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift
+      hover:border-brand-400/50;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

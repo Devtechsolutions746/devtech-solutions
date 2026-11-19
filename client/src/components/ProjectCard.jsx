@@ -1,0 +1,82 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+
+export default function ProjectCard({ project, featured = false }) {
+  return (
+    <Link
+      to={`/work/${project.slug}`}
+      className={`surface card-hover group relative flex flex-col overflow-hidden ${
+        featured ? 'lg:flex-row' : ''
+      }`}
+    >
+      {/* Visual */}
+      <div
+        className={`relative overflow-hidden bg-gradient-to-br ${project.cover} ${
+          featured ? 'aspect-[16/10] lg:aspect-auto lg:w-[46%]' : 'aspect-[16/10]'
+        }`}
+      >
+        <div className="absolute inset-0 bg-grid bg-grid opacity-25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
+
+        <div className="absolute inset-0 flex items-center justify-center p-6">
+          <span className="select-none font-display text-5xl font-extrabold tracking-tight text-white/90 drop-shadow-lg md:text-6xl">
+            {project.client
+              .split(' ')
+              .map((w) => w[0])
+              .join('')
+              .slice(0, 3)}
+          </span>
+        </div>
+
+        <span className="absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+          {project.category}
+        </span>
+        <span className="absolute bottom-4 left-4 text-xs font-semibold text-white/85">
+          {project.year} · {project.duration}
+        </span>
+      </div>
+
+      {/* Body */}
+      <div className={`flex flex-1 flex-col p-6 ${featured ? 'lg:p-8' : ''}`}>
+        <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
+          {project.client}
+        </p>
+        <h3
+          className={`mt-2 font-bold transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-300 ${
+            featured ? 'text-2xl' : 'text-lg'
+          }`}
+        >
+          {project.title}
+        </h3>
+        <p className="mt-1 text-sm font-medium text-ink-400">{project.tagline}</p>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
+          {project.summary}
+        </p>
+
+        {featured && (
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {project.metrics.slice(0, 4).map((m) => (
+              <div key={m.label} className="rounded-xl bg-ink-50 p-3 dark:bg-white/5">
+                <p className="gradient-text text-lg font-extrabold">{m.value}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-ink-400">{m.label}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-5 flex items-center justify-between border-t border-ink-200 pt-4 dark:border-white/10">
+          <div className="flex flex-wrap gap-1.5">
+            {project.stack.slice(0, featured ? 5 : 3).map((tech) => (
+              <span key={tech} className="chip">
+                {tech}
+              </span>
+            ))}
+          </div>
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-500 transition-all group-hover:bg-brand-gradient group-hover:text-white dark:bg-white/5 dark:text-ink-300">
+            <ArrowUpRight size={15} />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
