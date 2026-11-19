@@ -254,9 +254,7 @@ flowchart LR
 - In Atlas Network Access, allow the host's outbound IPs (or `0.0.0.0/0` if the host has no fixed IP, with a strong DB password).
 
 ### Frontend (Netlify / Vercel)
-- Vercel root directory: `client` (the included `client/vercel.json` installs development dependencies and runs the production build).
-- Build command: `npm run build`
-- Output directory: `dist` (relative to the `client` root directory).
+- Vercel root directory: repository root (`.`); the included root `vercel.json` installs client development dependencies, builds the client, and publishes `client/dist`.
 - Environment variable: `VITE_API_URL=https://<your-api-host>`
 - `client/public/_redirects` already handles SPA routing on Netlify.
 
