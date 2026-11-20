@@ -5,8 +5,8 @@
   "type": "module",
   "description": "API for DevTech Solutions website (Express + MongoDB)",
   "scripts": {
-    "dev": "node --watch index.js",
-    "start": "node index.js"
+    "dev": "node --watch local.js",
+    "start": "node local.js"
   },
   "engines": {
     "node": ">=18.18"

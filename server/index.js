@@ -7,11 +7,27 @@ import mongoose from 'mongoose';
 import { Application, Enquiry, Estimate, Subscriber } from './models.js';
 import { notify, verifyMailer } from './mailer.js';
 
-const { PORT = 5000, MONGODB_URI, CLIENT_ORIGIN = 'http://localhost:5173' } = process.env;
+const { MONGODB_URI, CLIENT_ORIGIN = 'http://localhost:5173' } = process.env;
 
-if (!MONGODB_URI) {
-  console.error('MONGODB_URI is not set. Copy server/.env.example to server/.env and fill it in.');
-  process.exit(1);
+let connectionPromise;
+
+export async function connectToDatabase() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!MONGODB_URI) {
+    throw new Error('MONGODB_URI is not set. Copy server/.env.example to server/.env and fill it in.');
+  }
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(MONGODB_URI)
+      .then(async () => {
+        console.log('Connected to MongoDB');
+        await verifyMailer();
+      })
+      .catch((err) => {
+        connectionPromise = null;
+        throw err;
+      });
+  }
+  return connectionPromise;
 }
 
 const app = express();
@@ -24,13 +40,25 @@ app.use('/api', rateLimit({
   standardHeaders: 'draft-7',
   legacyHeaders: false,
 }));
+app.use('/api', async (_req, res, next) => {
+  try {
+    await connectToDatabase();
+    next();
+  } catch (err) {
+    console.error('MongoDB connection failed:', err.message);
+    res.status(503).json({ error: 'Service unavailable' });
+  }
+});
 
 const create = (Model, onCreated) => async (req, res) => {
   try {
     const doc = await Model.create(req.body ?? {});
+    try {
+      await onCreated(doc.toObject());
+    } catch (err) {
+      console.error(`Email failed (${Model.modelName}):`, err.message);
+    }
     res.status(201).json({ id: doc._id });
-    // Fire-and-forget: a mail failure must not fail an already-saved submission.
-    onCreated(doc.toObject()).catch((err) => console.error(`Email failed (${Model.modelName}):`, err.message));
   } catch (err) {
     if (err.name === 'ValidationError' || err.name === 'CastError') {
       return res.status(400).json({ error: 'Invalid input' });
@@ -52,14 +80,4 @@ app.post('/api/subscribers', create(Subscriber, notify.subscriber));
 
 app.use((_req, res) => res.status(404).json({ error: 'Not found' }));
 
-mongoose
-  .connect(MONGODB_URI)
-  .then(() => {
-    console.log('Connected to MongoDB');
-    verifyMailer();
-    app.listen(PORT, () => console.log(`API listening on http://localhost:${PORT}`));
-  })
-  .catch((err) => {
-    console.error('MongoDB connection failed:', err.message);
-    process.exit(1);
-  });
+export default app;

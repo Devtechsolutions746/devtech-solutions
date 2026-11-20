@@ -1,5 +1,5 @@
 {
-  "installCommand": "npm --prefix client ci --include=dev",
+  "installCommand": "npm ci --prefix client --include=dev && npm ci --prefix server",
   "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist"
 }

@@ -246,16 +246,14 @@ flowchart LR
 
 ## 8. Deployment
 
-### Backend (Render / Railway / any Node host)
-- Root directory: `server`
-- Build command: `npm install`
-- Start command: `npm start`
-- Environment variables: everything from `server/.env`, with `CLIENT_ORIGIN` set to the live site URL (e.g. `https://devtechsolutions.com`).
-- In Atlas Network Access, allow the host's outbound IPs (or `0.0.0.0/0` if the host has no fixed IP, with a strong DB password).
+### Backend (Vercel serverless API)
+- The root `api/[...path].js` exposes the Express API as Vercel functions alongside the frontend.
+- Add `MONGODB_URI` in Vercel Project Settings → Environment Variables and allow Vercel to connect in Atlas Network Access.
+- To enable email notifications, also add `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `ADMIN_EMAIL`. These values are optional for storing form submissions.
 
 ### Frontend (Netlify / Vercel)
-- Vercel root directory: repository root (`.`); the included root `vercel.json` installs client development dependencies, builds the client, and publishes `client/dist`.
-- Environment variable: `VITE_API_URL=https://<your-api-host>`
+- Vercel root directory: repository root (`.`); the included root `vercel.json` installs client and server dependencies, builds the client, and publishes `client/dist`.
+- The frontend uses the same-origin `/api` routes by default; set `VITE_API_URL` only when hosting the API separately.
 - `client/public/_redirects` already handles SPA routing on Netlify.
 
 ---
