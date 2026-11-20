@@ -106,6 +106,10 @@
       dark:border-white/10 dark:bg-white/[0.04] dark:text-ink-100 dark:placeholder:text-ink-500;
   }
 
+  .field option {
+    @apply bg-white text-black;
+  }
+
   .label {
     @apply mb-1.5 block text-[13px] font-semibold text-ink-700 dark:text-ink-200;
   }
