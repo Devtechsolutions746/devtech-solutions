@@ -7,14 +7,12 @@ import {
 import { services } from '../data/services';
 import { projects } from '../data/projects';
 import { posts } from '../data/posts';
-import { jobs } from '../data/team';
 import { useLockBodyScroll } from '../lib/hooks';
 
 const GROUP_ICON = {
   Service: Layers,
   Work: Briefcase,
   Insight: FileText,
-  Career: Briefcase,
 };
 
 export default function SearchPalette({ open, onClose }) {
@@ -35,9 +33,6 @@ export default function SearchPalette({ open, onClose }) {
       })),
       ...posts.map((p) => ({
         group: 'Insight', title: p.title, sub: `${p.category} · ${p.readTime} min read`, to: `/blog/${p.slug}`,
-      })),
-      ...jobs.map((j) => ({
-        group: 'Career', title: j.title, sub: `${j.department} · ${j.location}`, to: '/careers',
       })),
     ],
     [],

@@ -26,8 +26,8 @@ export default function About() {
         crumbs={[{ label: 'About' }]}
       >
         <div className="flex flex-wrap gap-3">
-          <Link to="/careers" className="btn-primary">
-            Join the team <ArrowRight size={16} />
+          <Link to="/contact" className="btn-primary">
+            Talk to our team <ArrowRight size={16} />
           </Link>
           <Link to="/work" className="btn-ghost">
             See our work

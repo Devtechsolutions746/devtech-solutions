@@ -23,7 +23,6 @@ export const navLinks = [
   { label: 'Pricing', to: '/pricing' },
   { label: 'About', to: '/about' },
   { label: 'Insights', to: '/blog' },
-  { label: 'Careers', to: '/careers' },
 ];
 
 export const stats = [

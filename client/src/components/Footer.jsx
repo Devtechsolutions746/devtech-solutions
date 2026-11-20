@@ -14,7 +14,6 @@ const companyLinks = [
   { label: 'Our work', to: '/work' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Insights', to: '/blog' },
-  { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/contact' },
 ];
 

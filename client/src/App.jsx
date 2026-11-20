@@ -16,7 +16,6 @@ const About = lazy(() => import('./pages/About'));
 const Pricing = lazy(() => import('./pages/Pricing'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
-const Careers = lazy(() => import('./pages/Careers'));
 const Contact = lazy(() => import('./pages/Contact'));
 const QuoteBuilder = lazy(() => import('./pages/QuoteBuilder'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -61,7 +60,6 @@ export default function App() {
                 <Route path="/pricing" element={<Pricing />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/careers" element={<Careers />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/quote" element={<QuoteBuilder />} />
                 <Route path="*" element={<NotFound />} />
