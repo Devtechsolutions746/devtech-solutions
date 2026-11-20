@@ -34,6 +34,7 @@ const app = express();
 app.use(helmet());
 app.use(cors({ origin: CLIENT_ORIGIN.split(',').map((o) => o.trim()) }));
 app.use(express.json({ limit: '20kb' }));
+if (process.env.VERCEL === '1') app.set('trust proxy', 1);
 app.use('/api', rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
