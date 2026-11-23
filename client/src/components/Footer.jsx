@@ -81,7 +81,7 @@ export default function Footer() {
             <ul className="mt-6 space-y-3 text-sm">
               <li className="flex items-start gap-3 text-ink-600 dark:text-ink-300">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-brand-500" />
-                <span>{site.address}</span>
+                <span>{site.location}</span>
               </li>
               <li>
                 <a

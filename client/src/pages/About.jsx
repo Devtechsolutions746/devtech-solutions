@@ -69,7 +69,7 @@ export default function About() {
                 <p className="flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-ink-200">
                   <MapPin size={15} className="text-brand-500" /> Headquarters
                 </p>
-                <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">{site.address}</p>
+                <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">{site.location}</p>
                 <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">{site.hours}</p>
               </div>
             </Reveal>

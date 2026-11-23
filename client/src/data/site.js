@@ -7,7 +7,7 @@ export const site = {
   email: 'devtechsolutions746@gmail.com',
   phone: '+91 98904 68430',
   whatsapp: '919890468430',
-  address: 'Jawahar Colony, Chh. Sambhajinagar, Maharashtra 431001, India',
+  location: 'Chh. Sambhajinagar, Maharashtra, India',
   hours: 'Mon - Sat, 10:00 - 19:00 IST',
   social: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'Linkedin' },

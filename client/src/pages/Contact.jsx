@@ -271,7 +271,7 @@ export default function Contact() {
                   <MapPin size={18} className="text-brand-500" /> Visit the studio
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-                  {site.address}
+                  {site.location}
                 </p>
                 <p className="mt-3 flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400">
                   <Clock size={15} className="text-brand-500" /> {site.hours}
@@ -279,7 +279,7 @@ export default function Contact() {
                 <div className="mt-5 aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br from-brand-500/20 via-accent-blue/15 to-accent-green/20">
                   <div className="flex h-full w-full items-center justify-center bg-grid bg-grid">
                     <span className="flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-xs font-bold text-ink-700 backdrop-blur dark:bg-ink-900/80 dark:text-white">
-                      <MapPin size={13} className="text-brand-500" /> Chh. Sambhajinagar, MH
+                      <MapPin size={13} className="text-brand-500" /> Chh. Sambhajinagar, Maharashtra
                     </span>
                   </div>
                 </div>
