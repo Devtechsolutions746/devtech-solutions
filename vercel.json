@@ -1,5 +1,11 @@
 {
   "installCommand": "cd client && npm ci --include=dev && cd ../server && npm ci",
   "buildCommand": "cd client && npm run build",
-  "outputDirectory": "client/dist"
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    {
+      "source": "/:path((?!api(?:/|$)|assets(?:/|$)|[^/]+\\.(?:js|css|map|json|png|jpe?g|svg|ico|webp|woff2?|ttf)$).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

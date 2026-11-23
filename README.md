@@ -252,7 +252,7 @@ flowchart LR
 - To enable email notifications, also add `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `ADMIN_EMAIL`. These values are optional for storing form submissions.
 
 ### Frontend (Netlify / Vercel)
-- Vercel root directory: repository root (`.`); the included root `vercel.json` installs client and server dependencies, builds the client, and publishes `client/dist`.
+- Vercel root directory: repository root (`.`); the included root `vercel.json` installs client and server dependencies, builds the client, publishes `client/dist`, and serves client-side routes through the SPA fallback without intercepting API or static-asset requests.
 - The frontend uses the same-origin `/api` routes by default; set `VITE_API_URL` only when hosting the API separately.
 - `client/public/_redirects` already handles SPA routing on Netlify.
 
