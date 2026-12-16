@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Building2, CalendarDays, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, CalendarDays, Users } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
@@ -35,16 +35,32 @@ export default function ProjectDetail() {
         description={project.summary}
         crumbs={[{ label: 'Work', to: '/work' }, { label: project.title }]}
       >
-        <div className="flex flex-wrap gap-3">
-          <span className="chip px-4 py-2">
-            <Building2 size={14} /> {project.client}
-          </span>
-          <span className="chip px-4 py-2">
-            <CalendarDays size={14} /> {project.duration}
-          </span>
-          <span className="chip px-4 py-2">
-            <Users size={14} /> {project.team}
-          </span>
+        <div className="flex flex-wrap items-center gap-3">
+          {project.client && (
+            <span className="chip px-4 py-2">
+              <Building2 size={14} /> {project.client}
+            </span>
+          )}
+          {project.duration && (
+            <span className="chip px-4 py-2">
+              <CalendarDays size={14} /> {project.duration}
+            </span>
+          )}
+          {project.team && (
+            <span className="chip px-4 py-2">
+              <Users size={14} /> {project.team}
+            </span>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary"
+            >
+              Visit live project <ArrowUpRight size={15} />
+            </a>
+          )}
         </div>
       </PageHeader>
 
@@ -68,20 +84,22 @@ export default function ProjectDetail() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <div className="surface -mt-10 mx-auto grid max-w-4xl grid-cols-2 divide-ink-200 overflow-hidden md:grid-cols-4 md:divide-x dark:divide-white/10">
-              {project.metrics.map((m) => (
-                <div key={m.label} className="px-5 py-6 text-center">
-                  <p className="gradient-text font-display text-2xl font-extrabold md:text-3xl">
-                    {m.value}
-                  </p>
-                  <p className="mt-1 text-[12px] leading-snug text-ink-500 dark:text-ink-400">
-                    {m.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          {project.metrics.length > 0 && (
+            <Reveal delay={0.08}>
+              <div className="surface -mt-10 mx-auto grid max-w-4xl grid-cols-2 divide-ink-200 overflow-hidden md:grid-cols-4 md:divide-x dark:divide-white/10">
+                {project.metrics.map((m) => (
+                  <div key={m.label} className="px-5 py-6 text-center">
+                    <p className="gradient-text font-display text-2xl font-extrabold md:text-3xl">
+                      {m.value}
+                    </p>
+                    <p className="mt-1 text-[12px] leading-snug text-ink-500 dark:text-ink-400">
+                      {m.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          )}
         </div>
       </section>
 

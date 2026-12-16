@@ -10,10 +10,10 @@ export const site = {
   location: 'Chh. Sambhajinagar, Maharashtra, India',
   hours: 'Mon - Sat, 10:00 - 19:00 IST',
   social: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: 'Linkedin' },
-    { label: 'GitHub', href: 'https://github.com/', icon: 'Github' },
-    { label: 'X', href: 'https://x.com/', icon: 'Twitter' },
-    { label: 'Instagram', href: 'https://instagram.com/', icon: 'Instagram' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/devtech-solutions-686151355/', icon: 'Linkedin' },
+    // { label: 'GitHub', href: 'https://github.com/', icon: 'Github' },
+    // { label: 'X', href: 'https://x.com/', icon: 'Twitter' },
+    { label: 'Instagram', href: 'https://www.instagram.com/dev.techsolutions//', icon: 'Instagram' },
   ],
 };
 
@@ -45,7 +45,7 @@ export const industries = [
 
 export const clientLogos = [
   'MediSync', 'Orbit Social', 'LinkLift', 'TaskFlow', 'EchoBoard',
-  'DevPulse', 'ResumeForge', 'Twelve Vaults', 'BuizzOne', 'CargoRoute',
+  'DevPulse', 'ResumeForge', 'Twelve Vaults', 'Buizz', 'CargoRoute',
 ];
 
 export const process = [

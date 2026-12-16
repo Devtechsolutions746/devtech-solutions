@@ -1,4 +1,4 @@
-export const categories = ['All', 'Healthcare', 'SaaS', 'Fintech', 'Logistics', 'AI', 'Mobile'];
+export const categories = ['All', 'Healthcare', 'SaaS', 'Fintech', 'Logistics', 'AI', 'Mobile', 'Developer Tools'];
 
 export const projects = [
   {
@@ -224,6 +224,28 @@ export const projects = [
     ],
     duration: '3 months',
     team: '4 specialists',
+  },
+  {
+    slug: 'devpulse-github-analytics',
+    title: 'DevPulse GitHub Analytics',
+    client: 'DevPulse',
+    category: 'Developer Tools',
+    year: 2026,
+    featured: false,
+    tagline: 'A live view of any developer’s GitHub activity',
+    cover: 'from-accent-blue via-brand-500 to-accent-green',
+    liveUrl: 'https://devpulse-two-kappa.vercel.app/',
+    summary:
+      'A GitHub analytics dashboard that brings profile statistics, language mix, repository history, top repositories and recent public activity into one view, with a mode for comparing developers.',
+    challenge:
+      'Reviewing a developer’s public GitHub profile means piecing together repository, language and activity information. DevPulse brings these signals together in one dashboard.',
+    approach:
+      'Users can look up a GitHub username and explore profile statistics, language distribution, repository activity over time, top repositories and recent public activity using live GitHub data.',
+    outcome:
+      'Developers can explore and compare public GitHub profiles from a single analytics dashboard.',
+    services: ['Developer analytics', 'GitHub API integration', 'Data visualization'],
+    stack: ['GitHub API', 'Data visualization'],
+    metrics: [],
   },
 ];
 
