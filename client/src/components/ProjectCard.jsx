@@ -32,7 +32,8 @@ export default function ProjectCard({ project, featured = false }) {
           {project.category}
         </span>
         <span className="absolute bottom-4 left-4 text-xs font-semibold text-white/85">
-          {project.year} · {project.duration}
+          {project.year}
+          {project.duration && ` · ${project.duration}`}
         </span>
       </div>
 

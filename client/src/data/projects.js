@@ -246,11 +246,38 @@ const allProjects = [
     stack: ['GitHub API', 'Data visualization'],
     metrics: [],
   },
+  {
+    slug: 'manjeet-pride-group',
+    title: 'Manjeet Pride Group Website',
+    client: 'Manjeet Pride Group',
+    category: 'Real Estate',
+    year: 2026,
+    featured: false,
+    tagline: 'Backend integration and production delivery for a live real-estate website',
+    cover: 'from-accent-amber via-brand-500 to-accent-blue',
+    liveUrl: 'https://manjeetpridegroup.com/',
+    summary:
+      'Backend-to-frontend API integration and database connectivity for Manjeet Pride Group’s live public website.',
+    challenge:
+      'Connect the public-facing website to backend services and stored data so the experience works end to end.',
+    approach:
+      'Integrated frontend flows with backend APIs and the database, then deployed the site and addressed production issues found during validation.',
+    outcome:
+      'The live website is available with the requested API and database integrations in place.',
+    services: [
+      'Frontend and backend API integration',
+      'Database integration',
+      'Live deployment and production bug fixes',
+    ],
+    stack: ['Frontend', 'Backend APIs', 'Database'],
+    metrics: [],
+  },
 ];
 
 const visibleProjectSlugs = new Set([
   'medisync-hospital-erp',
   'devpulse-github-analytics',
+  'manjeet-pride-group',
 ]);
 
 export const projects = allProjects.filter((project) => visibleProjectSlugs.has(project.slug));
