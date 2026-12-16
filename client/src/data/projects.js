@@ -1,6 +1,4 @@
-export const categories = ['All', 'Healthcare', 'SaaS', 'Fintech', 'Logistics', 'AI', 'Mobile', 'Developer Tools'];
-
-export const projects = [
+const allProjects = [
   {
     slug: 'medisync-hospital-erp',
     title: 'MediSync Hospital ERP',
@@ -8,6 +6,7 @@ export const projects = [
     category: 'Healthcare',
     year: 2026,
     featured: true,
+    liveUrl: 'https://medisync-app-theta.vercel.app/',
     tagline: 'Fifteen hospital departments on one platform',
     cover: 'from-brand-500 via-accent-blue to-accent-green',
     summary:
@@ -248,6 +247,14 @@ export const projects = [
     metrics: [],
   },
 ];
+
+const visibleProjectSlugs = new Set([
+  'medisync-hospital-erp',
+  'devpulse-github-analytics',
+]);
+
+export const projects = allProjects.filter((project) => visibleProjectSlugs.has(project.slug));
+export const categories = ['All', ...new Set(projects.map((project) => project.category))];
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
 export const featuredProjects = projects.filter((p) => p.featured);

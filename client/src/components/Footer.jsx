@@ -43,13 +43,13 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-ink-200 bg-ink-50 dark:border-white/10 dark:bg-ink-950">
+    <footer className="relative mt-12 overflow-hidden border-t border-ink-200 bg-ink-50 dark:border-white/10 dark:bg-ink-950">
       <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-brand-500/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-accent-green/10 blur-3xl" />
 
       <div className="container relative">
         {/* CTA strip */}
-        <div className="-mt-14 mb-16 overflow-hidden rounded-3xl bg-brand-gradient p-[1.5px] shadow-lift">
+        <div className="mb-16 overflow-hidden rounded-3xl bg-brand-gradient p-[1.5px] shadow-lift">
           <div className="flex flex-col items-center gap-6 rounded-[calc(1.5rem-1px)] bg-white px-7 py-9 text-center md:flex-row md:justify-between md:text-left dark:bg-ink-900">
             <div>
               <h3 className="text-2xl font-extrabold md:text-[1.75rem]">

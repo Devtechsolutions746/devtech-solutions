@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { LayoutGrid, Rows3, SearchX } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, Rows3, SearchX } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import ProjectCard from '../components/ProjectCard';
@@ -126,6 +126,16 @@ export default function Work() {
                   transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.3) }}
                 >
                   <ProjectCard project={project} />
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost mt-3 w-full"
+                    >
+                      Visit live website <ArrowUpRight size={15} />
+                    </a>
+                  )}
                 </motion.div>
               ))}
             </motion.div>
