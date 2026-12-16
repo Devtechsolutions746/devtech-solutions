@@ -246,15 +246,35 @@ flowchart LR
 
 ## 8. Deployment
 
-### Backend (Vercel serverless API)
+### Cloudflare Workers (frontend + API)
+
+The Cloudflare deployment uses the Worker in `cloudflare/worker.js`, static assets from `client/dist`, and D1 for new form submissions. The existing MongoDB data is not migrated. The legacy Express API remains available for Vercel deployments.
+
+1. Install dependencies and authenticate with Wrangler:
+   ```powershell
+   npm ci
+   npx wrangler login
+   ```
+2. Create the production D1 database and set its returned ID in `wrangler.jsonc`:
+   ```powershell
+   npx wrangler d1 create devtech-submissions
+   ```
+3. Apply the schema, build the site, and deploy:
+   ```powershell
+   npm run db:migrate:remote
+   npm run deploy
+   ```
+4. Configure Cloudflare Email Sending for `devtechsolution.co.in` and authorize `notifications@devtechsolution.co.in` as a sender. The Worker stores submissions even when email delivery is unavailable; email errors are logged.
+
+`wrangler.jsonc` attaches the Worker to `devtechsolution.co.in` and `www.devtechsolution.co.in`. The API uses the same-origin `/api` routes. Cloudflare Email Sending plan restrictions may limit delivery to unverified recipient addresses until the domain and account are fully enabled for sending.
+
+### Vercel (legacy Node/MongoDB API)
+
 - The root `api/[...path].js` exposes the Express API as Vercel functions alongside the frontend.
 - Add `MONGODB_URI` in Vercel Project Settings → Environment Variables and allow Vercel to connect in Atlas Network Access.
-- To enable email notifications, also add `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `ADMIN_EMAIL`. These values are optional for storing form submissions.
-
-### Frontend (Netlify / Vercel)
-- Vercel root directory: repository root (`.`); the included root `vercel.json` installs client and server dependencies, builds the client, publishes `client/dist`, and serves client-side routes through the SPA fallback without intercepting API or static-asset requests.
-- The frontend uses the same-origin `/api` routes by default; set `VITE_API_URL` only when hosting the API separately.
-- `client/public/_redirects` already handles SPA routing on Netlify.
+- To enable email notifications, also add `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `ADMIN_EMAIL`.
+- Vercel builds the frontend into `client/dist`; the included `vercel.json` serves client-side routes without intercepting API or static-asset requests.
+- `netlify.toml` handles SPA routing on Netlify without placing Netlify-specific redirects in Cloudflare's static asset bundle.
 
 ---
 

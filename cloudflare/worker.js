@@ -1,0 +1,270 @@
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_PATTERN = /^[+\d][\d\s()-]{6,19}$/;
+const BODY_LIMIT = 20 * 1024;
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT = 30;
+
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+
+const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+function stringField(source, key, max, { required = false, min = 0 } = {}) {
+  const value = source[key];
+  if (value === undefined || value === null) {
+    if (required) throw new TypeError(`${key} is required`);
+    return undefined;
+  }
+  if (typeof value !== 'string') throw new TypeError(`${key} must be a string`);
+  const clean = value.trim();
+  if (clean.length > max || (required && clean.length < min)) {
+    throw new TypeError(`${key} is invalid`);
+  }
+  return clean;
+}
+
+function emailField(source) {
+  const value = stringField(source, 'email', 254, { required: true }).toLowerCase();
+  if (!EMAIL_PATTERN.test(value)) throw new TypeError('email is invalid');
+  return value;
+}
+
+function optionalPhone(source, required = false) {
+  const value = stringField(source, 'phone', 20, { required });
+  if (value && !PHONE_PATTERN.test(value)) throw new TypeError('phone is invalid');
+  return value;
+}
+
+function cleanEnquiry(source) {
+  const payload = {
+    name: stringField(source, 'name', 100, { required: true, min: 2 }),
+    email: emailField(source),
+    service: stringField(source, 'service', 100, { required: true }),
+    message: stringField(source, 'message', 5000, { required: true, min: 20 }),
+  };
+  for (const key of ['phone', 'company', 'budget', 'timeline']) {
+    const value = key === 'phone'
+      ? optionalPhone(source)
+      : stringField(source, key, key === 'company' ? 150 : 50);
+    if (value !== undefined) payload[key] = value;
+  }
+  return payload;
+}
+
+function cleanApplication(source) {
+  const payload = {
+    job: stringField(source, 'job', 100, { required: true }),
+    name: stringField(source, 'name', 100, { required: true, min: 2 }),
+    email: emailField(source),
+    phone: optionalPhone(source, true),
+    resume: stringField(source, 'resume', 255, { required: true }),
+  };
+  for (const key of ['portfolio', 'note']) {
+    const value = stringField(source, key, key === 'portfolio' ? 500 : 5000);
+    if (value !== undefined) payload[key] = value;
+  }
+  return payload;
+}
+
+function cleanEstimate(source) {
+  const payload = { email: emailField(source) };
+  if (source.config !== undefined) {
+    if (!isRecord(source.config)) throw new TypeError('config is invalid');
+    const config = {};
+    for (const key of ['type', 'scale', 'design', 'timeline', 'support']) {
+      const value = stringField(source.config, key, 50);
+      if (value !== undefined) config[key] = value;
+    }
+    if (source.config.features !== undefined) {
+      if (!Array.isArray(source.config.features) || source.config.features.length > 50) {
+        throw new TypeError('features are invalid');
+      }
+      config.features = source.config.features.map((feature) => {
+        if (typeof feature !== 'string' || feature.trim().length > 50) {
+          throw new TypeError('features are invalid');
+        }
+        return feature.trim();
+      });
+    }
+    payload.config = config;
+  }
+  if (source.total !== undefined) {
+    const total = Number(source.total);
+    if (!Number.isFinite(total) || total < 0 || total > 1e10) {
+      throw new TypeError('total is invalid');
+    }
+    payload.total = total;
+  }
+  return payload;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[char]));
+}
+
+async function applyRateLimit(request, db) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+  const clientHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  const windowStart = Math.floor(Date.now() / RATE_WINDOW_MS) * RATE_WINDOW_MS;
+  const row = await db.prepare(`
+    INSERT INTO api_rate_limits (client_hash, window_start, request_count)
+    VALUES (?, ?, 1)
+    ON CONFLICT(client_hash) DO UPDATE SET
+      request_count = CASE
+        WHEN api_rate_limits.window_start = excluded.window_start THEN api_rate_limits.request_count + 1
+        ELSE 1
+      END,
+      window_start = excluded.window_start
+    RETURNING request_count
+  `).bind(clientHash, windowStart).first();
+  return row.request_count <= RATE_LIMIT;
+}
+
+function buildMessages(kind, payload, env) {
+  if (!env.EMAIL || !env.MAIL_FROM) return [];
+  const details = JSON.stringify(payload, null, 2);
+  const safeDetails = escapeHtml(details);
+  const messages = [];
+  if (env.ADMIN_EMAIL) {
+    messages.push({
+      to: env.ADMIN_EMAIL,
+      from: env.MAIL_FROM,
+      subject: `New ${kind} - DevTech Solutions`,
+      text: `New ${kind}:\n\n${details}`,
+      html: `<h2>New ${escapeHtml(kind)}</h2><pre>${safeDetails}</pre>`,
+    });
+  }
+  messages.push({
+    to: payload.email,
+    from: env.MAIL_FROM,
+    subject: `We received your ${kind} - DevTech Solutions`,
+    text: 'Thanks. We received your message and will follow up shortly.',
+    html: '<p>Thanks. We received your message and will follow up shortly.</p>',
+  });
+  return messages;
+}
+
+async function sendNotifications(kind, payload, env) {
+  const messages = buildMessages(kind, payload, env);
+  const results = await Promise.allSettled(messages.map((message) => env.EMAIL.send(message)));
+  for (const result of results) {
+    if (result.status === 'rejected') {
+      console.error(`Email failed (${kind}):`, result.reason);
+    }
+  }
+}
+
+async function readJson(request) {
+  const declaredLength = Number(request.headers.get('content-length') || 0);
+  if (declaredLength > BODY_LIMIT) return { error: 'Request body too large', status: 413 };
+  const text = await request.text();
+  if (new TextEncoder().encode(text).byteLength > BODY_LIMIT) {
+    return { error: 'Request body too large', status: 413 };
+  }
+  try {
+    const body = JSON.parse(text);
+    if (!isRecord(body)) return { error: 'Invalid input', status: 400 };
+    return { body };
+  } catch {
+    return { error: 'Invalid JSON', status: 400 };
+  }
+}
+
+function isAllowedOrigin(request, env) {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
+  const allowed = String(env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+  return allowed.includes(origin);
+}
+
+async function handleApi(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname === '/api/health' && request.method === 'GET') {
+    try {
+      await env.DB.prepare('SELECT 1').first();
+      return json({ ok: true, db: true });
+    } catch (error) {
+      console.error('D1 health check failed:', error);
+      return json({ error: 'Service unavailable' }, 503);
+    }
+  }
+
+  const routes = {
+    '/api/enquiries': ['enquiry', cleanEnquiry],
+    '/api/applications': ['application', cleanApplication],
+    '/api/estimates': ['estimate', cleanEstimate],
+    '/api/subscribers': ['subscriber', null],
+  };
+  const route = routes[url.pathname];
+  if (!route) return json({ error: 'Not found' }, 404);
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!isAllowedOrigin(request, env)) return json({ error: 'Forbidden' }, 403);
+  if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+    return json({ error: 'Content-Type must be application/json' }, 415);
+  }
+
+  const parsed = await readJson(request);
+  if (parsed.error) return json({ error: parsed.error }, parsed.status);
+  let payload;
+  try {
+    payload = route[1] ? route[1](parsed.body) : { email: emailField(parsed.body) };
+  } catch (error) {
+    if (error instanceof TypeError) return json({ error: 'Invalid input' }, 400);
+    throw error;
+  }
+
+  try {
+    if (!(await applyRateLimit(request, env.DB))) {
+      return json({ error: 'Too many requests' }, 429);
+    }
+    const [kind] = route;
+    const id = crypto.randomUUID();
+    const createdAt = new Date().toISOString();
+    if (kind === 'subscriber') {
+      const result = await env.DB.prepare(
+        'INSERT OR IGNORE INTO subscribers (email, created_at) VALUES (?, ?)',
+      ).bind(payload.email, createdAt).run();
+      if (result.meta.changes > 0) {
+        ctx.waitUntil(sendNotifications(kind, payload, env));
+      }
+      return json({ ok: true }, 201);
+    }
+
+    await env.DB.prepare(`
+      INSERT INTO submissions (id, kind, email, payload, created_at)
+      VALUES (?, ?, ?, ?, ?)
+    `).bind(id, kind, payload.email, JSON.stringify(payload), createdAt).run();
+    ctx.waitUntil(sendNotifications(kind, payload, env));
+    return json({ id }, 201);
+  } catch (error) {
+    console.error(`API request failed (${url.pathname}):`, error);
+    return json({ error: 'Service unavailable' }, 503);
+  }
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+      return handleApi(request, env, ctx);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "devtech-solutions",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./client/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "devtech-submissions",
+      "database_id": "6d4be351-9699-4955-bc42-ab494c3e3077",
+      "migrations_dir": "cloudflare/migrations"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["notifications@devtechsolution.co.in"]
+    }
+  ],
+  "vars": {
+    "ADMIN_EMAIL": "devtechsolutions746@gmail.com",
+    "MAIL_FROM": "notifications@devtechsolution.co.in",
+    "ALLOWED_ORIGINS": "https://devtechsolution.co.in,https://www.devtechsolution.co.in,http://localhost:5173"
+  },
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "devtechsolution.co.in",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.devtechsolution.co.in",
+      "custom_domain": true
+    }
+  ]
+}
