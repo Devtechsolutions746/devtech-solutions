@@ -77,9 +77,9 @@ export default function QuoteBuilder() {
     }
     try {
       await createEstimate({ email, config, total: estimate.total }).unwrap();
-      toast('Estimate saved. A detailed breakdown is on its way to your inbox.', {
+      toast('Estimate saved. Contact us if you need a copy by email.', {
         type: 'success',
-        title: 'Estimate sent',
+        title: 'Estimate saved',
       });
       setEmail('');
     } catch {
