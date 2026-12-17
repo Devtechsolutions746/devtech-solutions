@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="45" x2="1120" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3C2A1D"/>
+      <stop offset="1" stop-color="#96724A"/>
+    </linearGradient>
+    <linearGradient id="building" x1="600" y1="165" x2="825" y2="585" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9D7BB"/>
+      <stop offset="1" stop-color="#B89265"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="32" fill="url(#bg)"/>
+  <circle cx="1010" cy="94" r="220" fill="#F5D79C" fill-opacity=".13"/>
+  <circle cx="116" cy="612" r="190" fill="#E9B56F" fill-opacity=".12"/>
+  <rect x="100" y="76" width="1000" height="568" rx="28" fill="#FBF8F3"/>
+  <path d="M128 76h944a28 28 0 0 1 28 28v64H100v-64a28 28 0 0 1 28-28Z" fill="#fff"/>
+  <circle cx="151" cy="116" r="18" fill="#9C7148"/>
+  <path d="M142 122v-10l9-7 9 7v10h-6v-7h-6v7h-6Z" fill="#fff"/>
+  <text x="180" y="121" fill="#443423" font-family="Arial,sans-serif" font-size="18" font-weight="700">Manjeet Pride</text>
+  <g fill="#76634F" font-family="Arial,sans-serif" font-size="12">
+    <text x="642" y="120">Projects</text>
+    <text x="715" y="120">About</text>
+    <text x="781" y="120">Contact</text>
+  </g>
+  <rect x="866" y="99" width="176" height="36" rx="18" fill="#9C7148"/>
+  <text x="889" y="122" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700">EXPLORE PROPERTIES</text>
+  <text x="152" y="225" fill="#8C6B47" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">HOMES FOR LIVING</text>
+  <text x="152" y="274" fill="#34291F" font-family="Arial,sans-serif" font-size="34" font-weight="700">Find a place to call home</text>
+  <text x="152" y="302" fill="#776B5F" font-family="Arial,sans-serif" font-size="13">A warm, welcoming property experience.</text>
+  <rect x="152" y="328" width="185" height="44" rx="10" fill="#9C7148"/>
+  <text x="178" y="355" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700">VIEW OUR PROJECTS</text>
+  <rect x="612" y="186" width="366" height="360" rx="18" fill="#EDE3D5"/>
+  <rect x="678" y="242" width="238" height="242" rx="12" fill="url(#building)"/>
+  <path d="M650 280 797 198l148 82v28H650v-28Z" fill="#A88157"/>
+  <path d="M705 300h44v55h-44zM776 300h44v55h-44zM847 300h40v55h-40z" fill="#FFF2DE"/>
+  <path d="M705 376h44v55h-44zM776 376h44v55h-44zM847 376h40v55h-40z" fill="#FFF2DE"/>
+  <path d="M765 442h64v42h-64z" fill="#876444"/>
+  <path d="M648 494h300" stroke="#A4815A" stroke-width="8" stroke-linecap="round"/>
+  <rect x="152" y="421" width="393" height="148" rx="16" fill="#F3EFE8"/>
+  <text x="178" y="456" fill="#584734" font-family="Arial,sans-serif" font-size="14" font-weight="700">A considered online experience</text>
+  <g fill="#A9845B">
+    <circle cx="186" cy="490" r="5"/><circle cx="186" cy="520" r="5"/><circle cx="186" cy="550" r="5"/>
+  </g>
+  <g fill="#776B5F" font-family="Arial,sans-serif" font-size="12">
+    <text x="202" y="494">Clear project information</text>
+    <text x="202" y="524">Property discovery</text>
+    <text x="202" y="554">Simple enquiry paths</text>
+  </g>
+  <text x="152" y="612" fill="#8B7B69" font-family="Arial,sans-serif" font-size="11">Illustrative project artwork</text>
+</svg>

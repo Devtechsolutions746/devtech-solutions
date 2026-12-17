@@ -7,6 +7,9 @@ export const projects = [
     featured: true,
     tagline: 'Hospital management software',
     cover: 'from-brand-500 via-accent-blue to-accent-green',
+    image: '/images/projects/medisync.svg',
+    imageAlt: 'Illustrative hospital operations dashboard artwork for MediSync',
+    imageLabel: 'Illustrative visual',
     liveUrl: 'https://medisync-app-theta.vercel.app/',
     summary:
       'A hospital management product designed to bring clinical and administrative workflows into one software experience.',
@@ -28,6 +31,9 @@ export const projects = [
     featured: false,
     tagline: 'A demo product for exploring public GitHub activity',
     cover: 'from-accent-blue via-brand-500 to-accent-green',
+    image: '/images/projects/devpulse.svg',
+    imageAlt: 'Illustrative public GitHub analytics dashboard artwork for DevPulse',
+    imageLabel: 'Illustrative demo visual',
     liveUrl: 'https://devpulse-two-kappa.vercel.app/',
     summary:
       'A GitHub analytics dashboard that brings profile statistics, language mix, repository history, top repositories and recent public activity into one view.',
@@ -49,6 +55,9 @@ export const projects = [
     featured: false,
     tagline: 'Backend-to-frontend integration and production support',
     cover: 'from-accent-amber via-brand-500 to-accent-blue',
+    image: '/images/projects/manjeet-pride.svg',
+    imageAlt: 'Illustrative real estate website and property listing artwork',
+    imageLabel: 'Illustrative visual',
     liveUrl: 'https://manjeetpridegroup.com/',
     summary:
       'API and database integration work for Manjeet Pride Group’s live real-estate website.',

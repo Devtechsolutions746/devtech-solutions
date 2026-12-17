@@ -16,8 +16,8 @@ export default function FeaturedWork() {
           <SectionHeading
             align="left"
             eyebrow="Selected work"
-            title="Problems solved,"
-            highlight="numbers attached"
+            title="Products and integrations,"
+            highlight="built with purpose"
             description="Every case study below states what was broken, what we did about it and what changed afterwards."
             className="md:max-w-2xl"
           />

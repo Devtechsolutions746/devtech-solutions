@@ -45,7 +45,8 @@ export default function Hero() {
           >
             I build web and software products, connect APIs and databases, automate workflows with
             AI, and support products after launch. I bring 4+ years of software development
-            experience across deployment, maintenance and performance optimization.
+            experience across deployment, maintenance and performance optimization. Based in
+            Chhatrapati Sambhajinagar, Maharashtra.
           </motion.p>
 
           <motion.div

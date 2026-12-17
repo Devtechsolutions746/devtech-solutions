@@ -64,23 +64,26 @@ export default function ProjectDetail() {
         </div>
       </PageHeader>
 
-      {/* hero visual */}
       <section className="pb-12">
         <div className="container">
           <Reveal>
             <div
-              className={`relative aspect-[21/9] overflow-hidden rounded-3xl bg-gradient-to-br ${project.cover}`}
+              className={`relative aspect-[16/10] overflow-hidden rounded-3xl bg-gradient-to-br sm:aspect-[21/9] ${project.cover}`}
             >
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt || ''}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
               <div className="absolute inset-0 bg-grid bg-grid opacity-25" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 to-transparent" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <p className="font-display text-5xl font-extrabold text-white drop-shadow md:text-7xl">
-                  {project.client}
-                </p>
-                <p className="mt-3 max-w-xl px-6 text-sm font-medium text-white/85 md:text-base">
-                  {project.tagline}
-                </p>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
+              {project.imageLabel && (
+                <span className="absolute bottom-4 right-4 rounded-full bg-ink-950/65 px-3 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">
+                  {project.imageLabel}
+                </span>
+              )}
             </div>
           </Reveal>
 

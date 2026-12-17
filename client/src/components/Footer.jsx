@@ -8,6 +8,7 @@ import { services } from '../data/services';
 const companyLinks = [
   { label: 'About us', to: '/about' },
   { label: 'Our work', to: '/work' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Contact', to: '/contact' },
 ];

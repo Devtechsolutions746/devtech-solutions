@@ -9,28 +9,31 @@ export default function ProjectCard({ project, featured = false }) {
         featured ? 'lg:flex-row' : ''
       }`}
     >
-      {/* Visual */}
       <div
         className={`relative overflow-hidden bg-gradient-to-br ${project.cover} ${
-          featured ? 'aspect-[16/10] lg:aspect-auto lg:w-[46%]' : 'aspect-[16/10]'
+          featured ? 'aspect-[16/10] lg:aspect-[4/3] lg:w-[46%]' : 'aspect-[16/10]'
         }`}
       >
+        {project.image && (
+          <img
+            src={project.image}
+            alt={project.imageAlt || ''}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        )}
         <div className="absolute inset-0 bg-grid bg-grid opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
-
-        <div className="absolute inset-0 flex items-center justify-center p-6">
-          <span className="select-none font-display text-5xl font-extrabold tracking-tight text-white/90 drop-shadow-lg md:text-6xl">
-            {project.client
-              .split(' ')
-              .map((w) => w[0])
-              .join('')
-              .slice(0, 3)}
-          </span>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
 
         <span className="absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
           {project.category}
         </span>
+        {project.imageLabel && (
+          <span className="absolute bottom-4 right-4 rounded-full bg-ink-950/65 px-3 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">
+            {project.imageLabel}
+          </span>
+        )}
         {(project.year || project.duration) && (
           <span className="absolute bottom-4 left-4 text-xs font-semibold text-white/85">
             {[project.year, project.duration].filter(Boolean).join(' · ')}

@@ -2,15 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, Briefcase, CornerDownLeft, Layers, Search, X,
+  ArrowRight, BookOpen, Briefcase, CornerDownLeft, Layers, Search, X,
 } from 'lucide-react';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
+import { insights } from '../data/insights';
 import { useLockBodyScroll } from '../lib/hooks';
 
 const GROUP_ICON = {
   Service: Layers,
   Work: Briefcase,
+  Insights: BookOpen,
 };
 
 export default function SearchPalette({ open, onClose }) {
@@ -28,6 +30,9 @@ export default function SearchPalette({ open, onClose }) {
       })),
       ...projects.map((p) => ({
         group: 'Work', title: p.title, sub: `${p.client} · ${p.category}`, to: `/work/${p.slug}`,
+      })),
+      ...insights.map((insight) => ({
+        group: 'Insights', title: insight.title, sub: insight.category, to: `/insights/${insight.slug}`,
       })),
     ],
     [],

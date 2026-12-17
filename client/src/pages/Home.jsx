@@ -1,5 +1,6 @@
 import Seo from '../components/Seo';
 import Hero from '../sections/Hero';
+import StatsStrip from '../components/StatsStrip';
 import ServicesSection from '../sections/ServicesSection';
 import ProcessSection from '../sections/ProcessSection';
 import FeaturedWork from '../sections/FeaturedWork';
@@ -11,9 +12,10 @@ export default function Home() {
     <>
       <Seo
         title="Healthcare Software and Digital Products"
-        description="Healthcare software, web applications and AI automation, built and supported by a software developer with 4+ years of experience."
+        description="Healthcare software, web applications and AI automation from DevTech Solutions in Chhatrapati Sambhajinagar, Maharashtra, backed by 4+ years of software development experience."
       />
       <Hero />
+      <StatsStrip />
       <ServicesSection />
       <ProcessSection />
       <FeaturedWork />

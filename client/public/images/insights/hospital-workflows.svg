@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="20" x2="1110" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C3742"/>
+      <stop offset="1" stop-color="#187D77"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="32" fill="url(#bg)"/>
+  <circle cx="1040" cy="110" r="240" fill="#8DE1D3" fill-opacity=".12"/>
+  <rect x="120" y="100" width="960" height="520" rx="28" fill="#F7FBFA"/>
+  <text x="176" y="169" fill="#20434A" font-family="Arial,sans-serif" font-size="24" font-weight="700">Map the work before choosing software</text>
+  <text x="176" y="199" fill="#71878B" font-family="Arial,sans-serif" font-size="14">A simple view of a team workflow</text>
+  <path d="M320 358h122m165 0h122m165 0h122" stroke="#83BFB4" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 12"/>
+  <g>
+    <rect x="176" y="276" width="145" height="164" rx="18" fill="#E6F5F1"/>
+    <circle cx="248" cy="321" r="23" fill="#54B9A6"/>
+    <path d="M248 309v24m-12-12h24" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <text x="248" y="383" text-anchor="middle" fill="#315B5A" font-family="Arial,sans-serif" font-size="14" font-weight="700">Request</text>
+    <text x="248" y="406" text-anchor="middle" fill="#668180" font-family="Arial,sans-serif" font-size="11">Capture the need</text>
+  </g>
+  <g>
+    <rect x="442" y="276" width="165" height="164" rx="18" fill="#EEF2FF"/>
+    <circle cx="524" cy="321" r="23" fill="#7589E3"/>
+    <path d="M514 321h20m-10-10v20" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <text x="524" y="383" text-anchor="middle" fill="#36436E" font-family="Arial,sans-serif" font-size="14" font-weight="700">Review</text>
+    <text x="524" y="406" text-anchor="middle" fill="#7480A4" font-family="Arial,sans-serif" font-size="11">Check ownership</text>
+  </g>
+  <g>
+    <rect x="728" y="276" width="165" height="164" rx="18" fill="#FFF5E7"/>
+    <circle cx="810" cy="321" r="23" fill="#E6A853"/>
+    <path d="m801 321 6 6 13-14" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="810" y="383" text-anchor="middle" fill="#725632" font-family="Arial,sans-serif" font-size="14" font-weight="700">Complete</text>
+    <text x="810" y="406" text-anchor="middle" fill="#8F7959" font-family="Arial,sans-serif" font-size="11">Record the outcome</text>
+  </g>
+  <g>
+    <rect x="958" y="276" width="82" height="164" rx="18" fill="#F1F4F4"/>
+    <circle cx="999" cy="321" r="23" fill="#8EA5A6"/>
+    <path d="M990 321h18m-9-9v18" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <text x="999" y="383" text-anchor="middle" fill="#526A6C" font-family="Arial,sans-serif" font-size="12" font-weight="700">Learn</text>
+    <text x="999" y="406" text-anchor="middle" fill="#718487" font-family="Arial,sans-serif" font-size="10">Improve</text>
+  </g>
+  <rect x="176" y="494" width="864" height="68" rx="14" fill="#EAF3F1"/>
+  <text x="204" y="535" fill="#45676A" font-family="Arial,sans-serif" font-size="13">Illustration only · adapt each step to your team's actual process and data policies.</text>
+</svg>

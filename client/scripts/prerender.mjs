@@ -1,13 +1,14 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createServer } from 'vite';
+import { insights } from '../src/data/insights.js';
 
 const pages = [
   {
     path: '/',
     title: 'Healthcare Software and Digital Products',
     description:
-      'Healthcare software and web applications, AI automation, deployment and maintenance from a software developer with 4+ years of experience.',
+      'Healthcare software, web applications and AI automation from DevTech Solutions in Chhatrapati Sambhajinagar, Maharashtra, backed by 4+ years of software development experience.',
   },
   {
     path: '/services',
@@ -61,6 +62,16 @@ const pages = [
     description: 'API and database integration work for Manjeet Pride Group’s live real-estate website.',
   },
   {
+    path: '/insights',
+    title: 'Insights',
+    description: 'Practical notes on healthcare software workflows, product scoping and API integrations from DevTech Solutions.',
+  },
+  ...insights.map((insight) => ({
+    path: `/insights/${insight.slug}`,
+    title: insight.title,
+    description: insight.excerpt,
+  })),
+  {
     path: '/about',
     title: 'About',
     description:
@@ -70,7 +81,7 @@ const pages = [
     path: '/pricing',
     title: 'Pricing',
     description:
-      'UI/UX design starts at ₹8,000. Other work is quoted after requirements and scope are reviewed.',
+      'Website projects start at ₹5,999 in Chhatrapati Sambhajinagar. Packages are scoped around pages, features and integrations.',
   },
   {
     path: '/contact',

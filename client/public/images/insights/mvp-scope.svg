@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="20" x2="1110" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22214E"/>
+      <stop offset="1" stop-color="#51458C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="32" fill="url(#bg)"/>
+  <circle cx="1030" cy="96" r="230" fill="#BAA7FF" fill-opacity=".13"/>
+  <circle cx="142" cy="636" r="190" fill="#65D6C4" fill-opacity=".11"/>
+  <rect x="120" y="98" width="960" height="524" rx="28" fill="#FCFBFF"/>
+  <text x="176" y="169" fill="#26234A" font-family="Arial,sans-serif" font-size="24" font-weight="700">A smaller first release is easier to validate</text>
+  <text x="176" y="199" fill="#77758E" font-family="Arial,sans-serif" font-size="14">Separate must-haves from later improvements</text>
+  <rect x="176" y="250" width="250" height="286" rx="18" fill="#F0EDFF"/>
+  <rect x="454" y="250" width="250" height="286" rx="18" fill="#E9F7F4"/>
+  <rect x="732" y="250" width="292" height="286" rx="18" fill="#F4F2F9"/>
+  <text x="204" y="293" fill="#5D4D9C" font-family="Arial,sans-serif" font-size="14" font-weight="700">RELEASE FIRST</text>
+  <text x="482" y="293" fill="#3C8276" font-family="Arial,sans-serif" font-size="14" font-weight="700">MEASURE</text>
+  <text x="760" y="293" fill="#706C85" font-family="Arial,sans-serif" font-size="14" font-weight="700">ADD LATER</text>
+  <g fill="#776AAE">
+    <circle cx="208" cy="334" r="6"/><circle cx="208" cy="377" r="6"/><circle cx="208" cy="420" r="6"/><circle cx="208" cy="463" r="6"/>
+  </g>
+  <g fill="#696781" font-family="Arial,sans-serif" font-size="12">
+    <text x="226" y="338">One core user journey</text>
+    <text x="226" y="381">Essential data fields</text>
+    <text x="226" y="424">A clear success signal</text>
+    <text x="226" y="467">Basic access controls</text>
+  </g>
+  <g fill="#4AA996">
+    <circle cx="486" cy="334" r="6"/><circle cx="486" cy="377" r="6"/><circle cx="486" cy="420" r="6"/>
+  </g>
+  <g fill="#58716D" font-family="Arial,sans-serif" font-size="12">
+    <text x="504" y="338">Can users finish the task?</text>
+    <text x="504" y="381">Where do they get stuck?</text>
+    <text x="504" y="424">What needs to change?</text>
+  </g>
+  <g fill="#A09CB1">
+    <circle cx="760" cy="334" r="6"/><circle cx="760" cy="377" r="6"/><circle cx="760" cy="420" r="6"/><circle cx="760" cy="463" r="6"/>
+  </g>
+  <g fill="#77758E" font-family="Arial,sans-serif" font-size="12">
+    <text x="778" y="338">Nice-to-have reports</text>
+    <text x="778" y="381">Extra roles and screens</text>
+    <text x="778" y="424">Automation beyond the flow</text>
+    <text x="778" y="467">Polish after feedback</text>
+  </g>
+  <path d="M426 392h28m250 0h28" stroke="#9A8BE0" stroke-width="4" stroke-linecap="round"/>
+</svg>

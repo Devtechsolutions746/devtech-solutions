@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="20" x2="1110" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122D48"/>
+      <stop offset="1" stop-color="#226477"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="32" fill="url(#bg)"/>
+  <circle cx="1020" cy="100" r="220" fill="#73CBDB" fill-opacity=".13"/>
+  <rect x="120" y="100" width="960" height="520" rx="28" fill="#F8FBFD"/>
+  <text x="176" y="170" fill="#1D374B" font-family="Arial,sans-serif" font-size="24" font-weight="700">A reliable integration has clear handoffs</text>
+  <text x="176" y="200" fill="#718493" font-family="Arial,sans-serif" font-size="14">Trace the data from source to the user-facing result</text>
+  <rect x="176" y="275" width="194" height="180" rx="20" fill="#EAF2FF"/>
+  <rect x="503" y="275" width="194" height="180" rx="20" fill="#E8F7F4"/>
+  <rect x="830" y="275" width="194" height="180" rx="20" fill="#FFF3E7"/>
+  <g>
+    <rect x="227" y="316" width="92" height="63" rx="10" fill="#7792D8"/>
+    <path d="M242 335h62m-62 14h45m-45 14h51" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <text x="273" y="417" text-anchor="middle" fill="#475D8E" font-family="Arial,sans-serif" font-size="13" font-weight="700">Source system</text>
+  </g>
+  <g>
+    <circle cx="600" cy="346" r="45" fill="#54BBA8"/>
+    <path d="m582 346 12 12 25-27" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="417" text-anchor="middle" fill="#3D7E74" font-family="Arial,sans-serif" font-size="13" font-weight="700">API layer</text>
+  </g>
+  <g>
+    <rect x="876" y="316" width="102" height="63" rx="10" fill="#E3A954"/>
+    <rect x="892" y="332" width="70" height="8" rx="4" fill="#fff"/>
+    <rect x="892" y="347" width="47" height="8" rx="4" fill="#fff" fill-opacity=".8"/>
+    <rect x="892" y="362" width="58" height="8" rx="4" fill="#fff" fill-opacity=".6"/>
+    <text x="927" y="417" text-anchor="middle" fill="#87663D" font-family="Arial,sans-serif" font-size="13" font-weight="700">User interface</text>
+  </g>
+  <path d="M373 365h120m-12-12 12 12-12 12M700 365h120m-12-12 12 12-12 12" stroke="#668DA2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="176" y="497" width="848" height="67" rx="14" fill="#EFF4F6"/>
+  <text x="204" y="538" fill="#526C7A" font-family="Arial,sans-serif" font-size="13">Document ownership · validate permissions · test errors and retries · monitor after release</text>
+</svg>

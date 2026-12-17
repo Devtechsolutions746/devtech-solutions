@@ -14,7 +14,7 @@ import { useToast } from '../context/ToastContext';
 import { isEmail, isPhone } from '../lib/utils';
 import { useCreateEnquiryMutation } from '../store/api';
 
-const BUDGETS = ['Under ₹3L', '₹3L - ₹8L', '₹8L - ₹20L', '₹20L - ₹50L', '₹50L+', 'Not sure yet'];
+const BUDGETS = ['Under ₹8,000', '₹8,000 - ₹20,000', '₹20,000 - ₹50,000', '₹50,000 - ₹1L', '₹1L+', 'Not sure yet'];
 const TIMELINES = ['ASAP', '1 - 3 months', '3 - 6 months', '6+ months', 'Exploring'];
 
 const EMPTY = {
@@ -87,7 +87,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact"
-        description="Contact DevTech Solutions about healthcare software, web development, AI automation, deployment or maintenance."
+        description="Contact DevTech Solutions in Chhatrapati Sambhajinagar about healthcare software, web development, AI automation, deployment or maintenance."
       />
 
       <PageHeader
@@ -278,8 +278,8 @@ export default function Contact() {
                 </p>
                 <div className="mt-5 aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br from-brand-500/20 via-accent-blue/15 to-accent-green/20">
                   <div className="flex h-full w-full items-center justify-center bg-grid bg-grid">
-                    <span className="flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-xs font-bold text-ink-700 backdrop-blur dark:bg-ink-900/80 dark:text-white">
-                      <MapPin size={13} className="text-brand-500" /> Chh. Sambhajinagar, Maharashtra
+                    <span className="flex max-w-[90%] items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-center text-xs font-bold text-ink-700 backdrop-blur dark:bg-ink-900/80 dark:text-white">
+                      <MapPin size={13} className="shrink-0 text-brand-500" /> {site.location}
                     </span>
                   </div>
                 </div>

@@ -2,11 +2,11 @@ export const site = {
   name: 'DevTech Solutions',
   tagline: 'Healthcare Software and Digital Products',
   description:
-    'Healthcare software, web applications and AI automation, built and supported by a software developer with 4+ years of experience.',
+    'Healthcare software, web applications and AI automation from DevTech Solutions in Chhatrapati Sambhajinagar, Maharashtra, backed by 4+ years of software development experience.',
   email: 'devtechsolutions746@gmail.com',
   phone: '+91 98904 68430',
   whatsapp: '919890468430',
-  location: 'Chh. Sambhajinagar, Maharashtra, India',
+  location: 'Chhatrapati Sambhajinagar, Maharashtra, India',
   social: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/devtech-solutions-686151355/', icon: 'Linkedin' },
     { label: 'Instagram', href: 'https://www.instagram.com/dev.techsolutions/', icon: 'Instagram' },
@@ -16,8 +16,16 @@ export const site = {
 export const navLinks = [
   { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'About', to: '/about' },
+];
+
+export const companyStats = [
+  { value: '120+', label: 'Products shipped' },
+  { value: '38+', label: 'Active clients' },
+  { value: '14', label: 'Countries served' },
+  { value: '98%', label: 'Client retention' },
 ];
 
 export const industries = [
