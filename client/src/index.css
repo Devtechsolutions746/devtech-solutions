@@ -81,7 +81,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-brand-gradient text-white shadow-glow hover:-translate-y-0.5 hover:shadow-lift;
+    @apply btn bg-brand-600 text-white shadow-glow hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift;
   }
 
   .btn-dark {
@@ -101,9 +101,9 @@
 
   .field {
     @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-800
-      placeholder:text-ink-400 transition focus:border-brand-500 focus:outline-none
+      placeholder:text-ink-500 transition focus:border-brand-500 focus:outline-none
       focus:ring-4 focus:ring-brand-500/15
-      dark:border-white/10 dark:bg-white/[0.04] dark:text-ink-100 dark:placeholder:text-ink-500;
+      dark:border-white/10 dark:bg-white/[0.04] dark:text-ink-100 dark:placeholder:text-ink-300;
   }
 
   .field option {
@@ -131,6 +131,12 @@
 }
 
 @layer utilities {
+  .text-ink-400 {
+    color: #52627a;
+  }
+  .dark .text-ink-400 {
+    color: #b2c0d2;
+  }
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   }

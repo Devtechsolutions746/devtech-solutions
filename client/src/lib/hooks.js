@@ -1,22 +1,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useLocalStorage(key, initialValue) {
-  const [value, setValue] = useState(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : initialValue;
-    } catch {
-      return initialValue;
-    }
-  });
+  const [value, setValue] = useState(initialValue);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     try {
+      const raw = window.localStorage.getItem(key);
+      if (raw !== null) setValue(JSON.parse(raw));
+    } catch {
+      // Storage may be unavailable; keep the in-memory preference.
+    }
+    setLoaded(true);
+  }, [key]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      /* storage unavailable (private mode, quota) - state still works in memory */
+      // Storage may be unavailable; keep the in-memory preference.
     }
-  }, [key, value]);
+  }, [key, value, loaded]);
 
   return [value, setValue];
 }

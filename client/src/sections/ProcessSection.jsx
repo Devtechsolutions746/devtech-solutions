@@ -56,9 +56,6 @@ export default function ProcessSection() {
                         >
                           {p.title}
                         </span>
-                        <span className="shrink-0 text-[11px] font-semibold text-ink-400">
-                          {p.duration}
-                        </span>
                       </span>
                       <span className="mt-1 block line-clamp-2 text-[13px] text-ink-500 dark:text-ink-400">
                         {p.body}
@@ -84,8 +81,8 @@ export default function ProcessSection() {
                   {step.step}
                 </span>
 
-                <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-brand-500">
-                  Phase {step.step} · {step.duration}
+                <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300">
+                  Phase {step.step}
                 </p>
                 <h3 className="relative mt-3 text-2xl font-extrabold md:text-3xl">{step.title}</h3>
                 <p className="relative mt-4 text-[15px] leading-relaxed text-ink-500 dark:text-ink-400">

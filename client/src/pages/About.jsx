@@ -1,137 +1,99 @@
+import { ArrowRight, Cloud, Code2, HeartPulse, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
-import SectionHeading from '../components/SectionHeading';
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal';
-import CountUp from '../components/CountUp';
-import { CtaBand, TestimonialsSection } from '../sections/Closing';
-import { WhyUs } from '../sections/TechStackSection';
-import { site, stats, timeline } from '../data/site';
-import { team } from '../data/team';
+import { CtaBand } from '../sections/Closing';
+import { site } from '../data/site';
+
+const experience = [
+  {
+    title: 'Software development',
+    description: 'Building and extending web applications and software products.',
+    icon: Code2,
+  },
+  {
+    title: 'Healthcare technology',
+    description: 'A primary focus for practical software and workflow improvements.',
+    icon: HeartPulse,
+  },
+  {
+    title: 'Deployment and cloud',
+    description: 'Taking applications from development to a live environment.',
+    icon: Cloud,
+  },
+  {
+    title: 'Maintenance and performance',
+    description: 'Supporting live products, troubleshooting bugs and optimizing performance.',
+    icon: Wrench,
+  },
+];
 
 export default function About() {
   return (
     <>
       <Seo
-        title="About Us"
-        description="DevTech Solutions is a 28-person product engineering team in Sambhajinagar building software for clients across 14 countries."
+        title="About"
+        description="Learn about DevTech Solutions: developer-led software development with 4+ years of experience in deployment, AI automation, maintenance and performance optimization."
       />
 
       <PageHeader
-        eyebrow={`Est. ${site.founded}`}
-        title="A team that would rather"
-        highlight="be useful than impressive"
-        description="We started in 2019 building internal tools for local manufacturers. Seven years later we ship products used by hospitals, lenders and logistics networks - with the same obsession about whether the thing actually works."
+        eyebrow="About DevTech Solutions"
+        title="Practical software,"
+        highlight="built and supported"
+        description="A developer-led software practice focused on healthcare products, web development, AI automation, deployment and ongoing maintenance."
         crumbs={[{ label: 'About' }]}
       >
-        <div className="flex flex-wrap gap-3">
-          <Link to="/contact" className="btn-primary">
-            Talk to our team <ArrowRight size={16} />
-          </Link>
-          <Link to="/work" className="btn-ghost">
-            See our work
-          </Link>
-        </div>
+        <Link to="/contact" className="btn-primary">
+          Talk about your project <ArrowRight size={16} />
+        </Link>
       </PageHeader>
 
-      {/* stats */}
-      <section className="pb-6">
+      <section className="pb-8">
         <div className="container">
           <Reveal>
-            <div className="surface grid grid-cols-2 divide-ink-200 overflow-hidden md:grid-cols-4 md:divide-x dark:divide-white/10">
-              {stats.map((s) => (
-                <div key={s.label} className="px-6 py-7 text-center">
-                  <p className="gradient-text font-display text-3xl font-extrabold md:text-4xl">
-                    <CountUp value={s.value} suffix={s.suffix} />
-                  </p>
-                  <p className="mt-1.5 text-[13px] text-ink-500 dark:text-ink-400">{s.label}</p>
-                </div>
-              ))}
+            <div className="surface p-7 md:p-10">
+              <p className="text-sm font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
+                Experience
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
+                4+ years as a software developer
+              </h2>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-600 dark:text-ink-300">
+                Experience includes software development, AI automation, deploying applications,
+                maintaining live products and improving performance. Projects are scoped around
+                your requirements; deliverables and pricing are discussed before work begins.
+              </p>
+              <a
+                href={site.social[0].href}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost mt-6"
+              >
+                View DevTech on LinkedIn <ArrowRight size={15} />
+              </a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* story + timeline */}
       <section className="section">
-        <div className="container grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              align="left"
-              eyebrow="Our story"
-              title="Seven years,"
-              highlight="one principle"
-              description="Build the thing the client actually needs, say so when they are asking for the wrong thing, and hand over something they can run without us."
-            />
-            <Reveal delay={0.1} className="mt-8">
-              <div className="surface p-6">
-                <p className="flex items-center gap-2 text-sm font-semibold text-ink-700 dark:text-ink-200">
-                  <MapPin size={15} className="text-brand-500" /> Headquarters
-                </p>
-                <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">{site.location}</p>
-                <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">{site.hours}</p>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-7">
-            <div className="relative space-y-8 before:absolute before:left-[19px] before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-gradient-to-b before:from-brand-500 before:via-accent-green before:to-transparent">
-              {timeline.map((item, i) => (
-                <Reveal key={item.year} delay={i * 0.07} direction="left">
-                  <div className="relative flex gap-6">
-                    <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-[11px] font-extrabold text-white shadow-glow">
-                      {item.year.slice(2)}
-                    </span>
-                    <div className="surface flex-1 p-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
-                        {item.year}
-                      </p>
-                      <h3 className="mt-1.5 text-lg font-bold">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-                        {item.body}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <WhyUs />
-
-      {/* team */}
-      <section className="section bg-ink-50/60 dark:bg-white/[0.02]">
         <div className="container">
-          <SectionHeading
-            eyebrow="The people"
-            title="Senior engineers who"
-            highlight="stay on your project"
-            description="The person who scopes your build is the person who reviews the code. No bait and switch between pitch and delivery."
-          />
-
-          <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((member) => (
-              <RevealItem key={member.name}>
-                <div className="surface card-hover group h-full overflow-hidden p-6 text-center">
-                  <span
-                    className={`mx-auto inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br ${member.accent} font-display text-2xl font-extrabold text-white shadow-glow transition-transform duration-300 group-hover:scale-105`}
-                  >
-                    {member.initials}
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            Areas of <span className="gradient-text">hands-on work</span>
+          </h2>
+          <RevealGroup className="mt-8 grid gap-5 sm:grid-cols-2">
+            {experience.map(({ title, description, icon: Icon }) => (
+              <RevealItem key={title}>
+                <div className="surface flex h-full gap-4 p-6">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-500">
+                    <Icon size={20} />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold">{member.name}</h3>
-                  <p className="mt-0.5 text-[13px] font-semibold text-brand-500">{member.role}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-                    {member.bio}
-                  </p>
-                  <div className="mt-5 flex flex-wrap justify-center gap-1.5">
-                    {member.focus.map((f) => (
-                      <span key={f} className="chip">
-                        {f}
-                      </span>
-                    ))}
+                  <div>
+                    <h3 className="font-bold">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                      {description}
+                    </p>
                   </div>
                 </div>
               </RevealItem>
@@ -140,7 +102,6 @@ export default function About() {
         </div>
       </section>
 
-      <TestimonialsSection />
       <CtaBand />
     </>
   );

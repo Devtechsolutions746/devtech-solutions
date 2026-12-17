@@ -27,15 +27,15 @@ export default function Work() {
   return (
     <>
       <Seo
-        title="Our Work"
-        description="Case studies from healthcare, fintech, logistics, SaaS and AI projects delivered by DevTech Solutions."
+        title="Selected Work"
+        description="Explore selected live products and project work by DevTech Solutions."
       />
 
       <PageHeader
-        eyebrow="Case studies"
+        eyebrow="Selected projects"
         title="Work we can"
         highlight="talk about"
-        description="Each case study states the problem, the approach and the measurable result. No vanity metrics."
+        description="Selected live products and project work, with links to explore each site."
         crumbs={[{ label: 'Work' }]}
       />
 

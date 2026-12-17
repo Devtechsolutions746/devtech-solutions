@@ -2,17 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, Briefcase, CornerDownLeft, FileText, Layers, Search, X,
+  ArrowRight, Briefcase, CornerDownLeft, Layers, Search, X,
 } from 'lucide-react';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
-import { posts } from '../data/posts';
 import { useLockBodyScroll } from '../lib/hooks';
 
 const GROUP_ICON = {
   Service: Layers,
   Work: Briefcase,
-  Insight: FileText,
 };
 
 export default function SearchPalette({ open, onClose }) {
@@ -30,9 +28,6 @@ export default function SearchPalette({ open, onClose }) {
       })),
       ...projects.map((p) => ({
         group: 'Work', title: p.title, sub: `${p.client} · ${p.category}`, to: `/work/${p.slug}`,
-      })),
-      ...posts.map((p) => ({
-        group: 'Insight', title: p.title, sub: `${p.category} · ${p.readTime} min read`, to: `/blog/${p.slug}`,
       })),
     ],
     [],
@@ -109,8 +104,8 @@ export default function SearchPalette({ open, onClose }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onKeyDown}
-                placeholder="Search services, work, insights, roles..."
-                className="h-14 flex-1 bg-transparent text-[15px] text-ink-800 outline-none placeholder:text-ink-400 dark:text-white"
+                placeholder="Search services and work..."
+                className="h-14 flex-1 bg-transparent text-[15px] text-ink-800 outline-none placeholder:text-ink-500 dark:text-white dark:placeholder:text-ink-300"
               />
               <button
                 type="button"

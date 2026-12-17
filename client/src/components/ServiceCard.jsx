@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Icon from './Icon';
-import { compactINR } from '../lib/utils';
 
 export default function ServiceCard({ service, index = 0 }) {
   return (
@@ -40,11 +39,7 @@ export default function ServiceCard({ service, index = 0 }) {
       </div>
 
       <div className="relative mt-5 flex items-center justify-between border-t border-ink-200 pt-4 dark:border-white/10">
-        <span className="text-xs text-ink-400">
-          From <span className="font-bold text-ink-700 dark:text-ink-200">{compactINR(service.startingAt)}</span>
-          <span className="mx-1.5">·</span>
-          {service.duration}
-        </span>
+        <span className="text-sm font-semibold text-ink-600 dark:text-ink-300">View service details</span>
         <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ink-100 text-ink-500 transition-all group-hover:bg-brand-gradient group-hover:text-white dark:bg-white/5 dark:text-ink-300">
           <ArrowUpRight size={15} />
         </span>

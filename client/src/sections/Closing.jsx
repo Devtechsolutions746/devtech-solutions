@@ -1,29 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
-import TestimonialCarousel from '../components/TestimonialCarousel';
 import Accordion from '../components/Accordion';
 import Reveal from '../components/Reveal';
-import { faqs } from '../data/testimonials';
+import { faqs } from '../data/faqs';
 import { site } from '../data/site';
-
-export function TestimonialsSection() {
-  return (
-    <section className="section">
-      <div className="container">
-        <SectionHeading
-          eyebrow="Client feedback"
-          title="What it is like to"
-          highlight="work with us"
-          description="Unedited quotes from the people who signed the contract and lived with the result."
-        />
-        <div className="mt-14">
-          <TestimonialCarousel />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function FaqSection() {
   return (
@@ -34,8 +15,8 @@ export function FaqSection() {
             align="left"
             eyebrow="FAQ"
             title="Questions we get"
-            highlight="before every contract"
-            description="If something is still unclear, ask us directly - we answer within one working day."
+            highlight="from the start"
+            description="Have a question about scope, pricing or support? Get in touch to discuss it."
           />
           <Reveal delay={0.1} className="mt-8">
             <a href={`mailto:${site.email}`} className="btn-ghost">
@@ -67,29 +48,26 @@ export function CtaBand() {
                 Let&apos;s build something
               </span>
               <h2 className="mt-6 text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">
-                Your next release starts with a{' '}
-                <span className="gradient-text">30-minute call</span>
+                Let&apos;s discuss your{' '}
+                <span className="gradient-text">next project</span>
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink-300">
-                No sales deck. We will ask about the problem, tell you honestly whether we are the
-                right team, and give you a scope and a number within two working days.
+                Share what you are building and the kind of help you need. We can discuss the
+                requirements, scope and pricing.
               </p>
 
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <Link to="/contact" className="btn-primary">
-                  <Calendar size={16} /> Book a free consult
+                  Request a consultation <ArrowRight size={16} />
                 </Link>
                 <Link
-                  to="/quote"
+                  to="/contact"
                   className="btn border border-white/20 bg-white/5 text-white hover:-translate-y-0.5 hover:bg-white/10"
                 >
-                  Estimate your build <ArrowRight size={15} />
+                  Request project pricing <ArrowRight size={15} />
                 </Link>
               </div>
 
-              <p className="mt-7 text-xs text-ink-500">
-                {site.hours} · Typical response time under 4 hours
-              </p>
             </div>
           </div>
         </Reveal>

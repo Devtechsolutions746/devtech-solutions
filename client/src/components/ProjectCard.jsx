@@ -31,15 +31,16 @@ export default function ProjectCard({ project, featured = false }) {
         <span className="absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
           {project.category}
         </span>
-        <span className="absolute bottom-4 left-4 text-xs font-semibold text-white/85">
-          {project.year}
-          {project.duration && ` · ${project.duration}`}
-        </span>
+        {(project.year || project.duration) && (
+          <span className="absolute bottom-4 left-4 text-xs font-semibold text-white/85">
+            {[project.year, project.duration].filter(Boolean).join(' · ')}
+          </span>
+        )}
       </div>
 
       {/* Body */}
       <div className={`flex flex-1 flex-col p-6 ${featured ? 'lg:p-8' : ''}`}>
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
           {project.client}
         </p>
         <h3

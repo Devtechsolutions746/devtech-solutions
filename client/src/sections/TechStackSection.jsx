@@ -16,9 +16,9 @@ export function WhyUs() {
           <SectionHeading
             align="left"
             eyebrow="Why DevTech"
-            title="Agencies promise delivery."
-            highlight="We put it in writing."
-            description="Four commitments that appear in every contract we sign - not just on this page."
+            title="Practical software,"
+            highlight="clear scope"
+            description="Healthcare-focused development, with project scope and deliverables discussed before work begins."
           />
         </div>
 
@@ -49,10 +49,10 @@ export default function TechStackSection() {
     <section className="section bg-ink-50/60 dark:bg-white/[0.02]">
       <div className="container">
         <SectionHeading
-          eyebrow="Our toolkit"
-          title="Boring technology,"
-          highlight="chosen on purpose"
-          description="We pick tools for their maintenance story, hiring pool and documentation - not because they trended last month."
+          eyebrow="Tools & focus"
+          title="Relevant technology,"
+          highlight="scoped to the work"
+          description="Examples of tools used in the live site and selected projects, alongside the areas DevTech focuses on."
         />
 
         <Reveal className="mt-10">

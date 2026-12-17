@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Calendar, Check, Clock, Mail, MapPin, MessageCircle, Phone, Send,
+  ArrowRight, Check, Mail, MapPin, MessageCircle, Phone, Send,
 } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
@@ -9,7 +9,7 @@ import Reveal from '../components/Reveal';
 import Accordion from '../components/Accordion';
 import { services } from '../data/services';
 import { site } from '../data/site';
-import { faqs } from '../data/testimonials';
+import { faqs } from '../data/faqs';
 import { useToast } from '../context/ToastContext';
 import { isEmail, isPhone } from '../lib/utils';
 import { useCreateEnquiryMutation } from '../store/api';
@@ -56,7 +56,7 @@ export default function Contact() {
       await createEnquiry(form).unwrap();
       setSent(true);
       setForm(EMPTY);
-      toast('Thanks - we will come back to you within one working day.', {
+      toast('Thanks for getting in touch. Your message has been received.', {
         type: 'success',
         title: 'Message sent',
       });
@@ -71,15 +71,15 @@ export default function Contact() {
   const channels = [
     {
       icon: Mail, label: 'Email us', value: site.email,
-      href: `mailto:${site.email}`, note: 'Replies within 4 working hours',
+      href: `mailto:${site.email}`, note: 'For project and support enquiries',
     },
     {
       icon: Phone, label: 'Call us', value: site.phone,
-      href: `tel:${site.phone.replace(/\s/g, '')}`, note: site.hours,
+      href: `tel:${site.phone.replace(/\s/g, '')}`, note: 'Call to discuss your project',
     },
     {
       icon: MessageCircle, label: 'WhatsApp', value: 'Quick questions',
-      href: `https://wa.me/${site.whatsapp}`, note: 'Fastest response',
+      href: `https://wa.me/${site.whatsapp}`, note: 'For a quick enquiry',
     },
   ];
 
@@ -87,14 +87,14 @@ export default function Contact() {
     <>
       <Seo
         title="Contact"
-        description="Talk to DevTech Solutions about your software, AI or cloud project. Free 30-minute consultation."
+        description="Contact DevTech Solutions about healthcare software, web development, AI automation, deployment or maintenance."
       />
 
       <PageHeader
         eyebrow="Contact"
         title="Tell us the problem,"
         highlight="not the solution"
-        description="Describe what is not working today. We will come back with scope, effort and a realistic number within two working days - free, with no obligation."
+        description="Describe what you are building or where you need help. Share the requirements and we can discuss scope and pricing."
         crumbs={[{ label: 'Contact' }]}
       />
 
@@ -110,8 +110,7 @@ export default function Contact() {
                   </span>
                   <h2 className="mt-6 text-2xl font-extrabold">Message received</h2>
                   <p className="mt-3 max-w-md text-sm text-ink-500 dark:text-ink-400">
-                    One of our engineers will read this personally and reply within one working day.
-                    If it is urgent, call us on {site.phone}.
+                    Thanks for reaching out. If you need to add information, email us at {site.email}.
                   </p>
                   <div className="mt-7 flex flex-wrap justify-center gap-3">
                     <button type="button" className="btn-ghost" onClick={() => setSent(false)}>
@@ -209,7 +208,7 @@ export default function Contact() {
                       className="field resize-none"
                       value={form.message}
                       onChange={set('message')}
-                      placeholder="What is broken today? Who uses it? What would success look like in six months?"
+                      placeholder="What are you building? Who will use it? What would a successful outcome look like?"
                     />
                     <div className="mt-1.5 flex items-center justify-between">
                       {errors.message ? (
@@ -225,8 +224,12 @@ export default function Contact() {
                     {sending ? 'Sending...' : (<><Send size={16} /> Send message</>)}
                   </button>
 
-                  <p className="text-center text-xs text-ink-400">
-                    We never share your details. A mutual NDA can be signed before any discussion.
+                  <p className="text-center text-xs text-ink-500 dark:text-ink-300">
+                    We use your details to respond to your enquiry. Read our{' '}
+                    <Link to="/privacy" className="link-underline text-brand-600 dark:text-brand-300">
+                      Privacy Policy
+                    </Link>
+                    .
                   </p>
                 </form>
               )}
@@ -268,13 +271,10 @@ export default function Contact() {
             <Reveal direction="left" delay={0.08}>
               <div className="surface p-6">
                 <h3 className="flex items-center gap-2 text-lg font-bold">
-                  <MapPin size={18} className="text-brand-500" /> Visit the studio
+                  <MapPin size={18} className="text-brand-500" /> Location
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
                   {site.location}
-                </p>
-                <p className="mt-3 flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400">
-                  <Clock size={15} className="text-brand-500" /> {site.hours}
                 </p>
                 <div className="mt-5 aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br from-brand-500/20 via-accent-blue/15 to-accent-green/20">
                   <div className="flex h-full w-full items-center justify-center bg-grid bg-grid">
@@ -290,14 +290,13 @@ export default function Contact() {
               <div className="surface bg-brand-gradient p-[1.5px]">
                 <div className="rounded-[calc(1rem-1px)] bg-white p-6 dark:bg-ink-900">
                   <h3 className="flex items-center gap-2 text-lg font-bold">
-                    <Calendar size={18} className="text-brand-500" /> Prefer a call?
+                    <Phone size={18} className="text-brand-500" /> Prefer a call?
                   </h3>
                   <p className="mt-3 text-sm text-ink-500 dark:text-ink-400">
-                    Book a free 30-minute consultation. We will review your requirements and tell
-                    you honestly whether we are the right team for it.
+                    Call to discuss your project or ask a question.
                   </p>
                   <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="btn-primary mt-5 w-full">
-                    <Phone size={15} /> Call {site.phone}
+                    Call {site.phone} <ArrowRight size={15} />
                   </a>
                 </div>
               </div>

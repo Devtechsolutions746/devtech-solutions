@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Clock, Wallet } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal';
@@ -8,7 +8,6 @@ import { CtaBand } from '../sections/Closing';
 import { getService, services } from '../data/services';
 import { projects } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
-import { compactINR } from '../lib/utils';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -33,30 +32,8 @@ export default function ServiceDetail() {
           <Link to="/contact" className="btn-primary">
             Discuss this service <ArrowRight size={16} />
           </Link>
-          <span className="chip px-4 py-2">
-            <Wallet size={14} /> From {compactINR(service.startingAt)}
-          </span>
-          <span className="chip px-4 py-2">
-            <Clock size={14} /> {service.duration}
-          </span>
         </div>
       </PageHeader>
-
-      {/* outcomes */}
-      <section className="pb-4">
-        <div className="container">
-          <Reveal>
-            <div className="surface grid grid-cols-1 divide-y divide-ink-200 overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/10">
-              {service.outcomes.map((o) => (
-                <div key={o.label} className="px-6 py-7 text-center">
-                  <p className="gradient-text font-display text-3xl font-extrabold">{o.metric}</p>
-                  <p className="mt-1.5 text-[13px] text-ink-500 dark:text-ink-400">{o.label}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       {/* what's included */}
       <section className="section">
@@ -102,17 +79,21 @@ export default function ServiceDetail() {
                   ))}
                 </ul>
 
-                <h3 className="mt-7 text-lg font-bold">Technology</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {service.stack.map((tech) => (
-                    <span key={tech} className="chip">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {service.stack.length > 0 && (
+                  <>
+                    <h3 className="mt-7 text-lg font-bold">Tools</h3>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {service.stack.map((tech) => (
+                        <span key={tech} className="chip">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                )}
 
-                <Link to="/quote" className="btn-primary mt-7 w-full">
-                  Estimate this project <ArrowRight size={15} />
+                <Link to="/contact" className="btn-primary mt-7 w-full">
+                  Request a scoped quote <ArrowRight size={15} />
                 </Link>
               </div>
             </Reveal>

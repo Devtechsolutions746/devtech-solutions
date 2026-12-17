@@ -9,7 +9,7 @@ import { getProject, projects } from '../data/projects';
 
 const STORY = [
   { key: 'challenge', label: 'The challenge', tone: 'text-accent-rose' },
-  { key: 'approach', label: 'Our approach', tone: 'text-brand-500' },
+  { key: 'approach', label: 'Our approach', tone: 'text-brand-600 dark:text-brand-300' },
   { key: 'outcome', label: 'The outcome', tone: 'text-accent-green' },
 ];
 
@@ -30,7 +30,7 @@ export default function ProjectDetail() {
       <Seo title={project.title} description={project.summary} />
 
       <PageHeader
-        eyebrow={`${project.category} · ${project.year}`}
+        eyebrow={[project.category, project.year].filter(Boolean).join(' · ')}
         title={project.title}
         description={project.summary}
         crumbs={[{ label: 'Work', to: '/work' }, { label: project.title }]}

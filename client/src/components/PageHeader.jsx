@@ -12,14 +12,14 @@ export default function PageHeader({ eyebrow, title, highlight, description, cru
         {crumbs.length > 0 && (
           <Reveal direction="none">
             <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-ink-400">
-              <Link to="/" className="transition hover:text-brand-500">
+              <Link to="/" className="transition hover:text-brand-600 dark:hover:text-brand-300">
                 Home
               </Link>
               {crumbs.map((c) => (
                 <span key={c.label} className="flex items-center gap-1.5">
                   <ChevronRight size={12} />
                   {c.to ? (
-                    <Link to={c.to} className="transition hover:text-brand-500">
+                    <Link to={c.to} className="transition hover:text-brand-600 dark:hover:text-brand-300">
                       {c.label}
                     </Link>
                   ) : (

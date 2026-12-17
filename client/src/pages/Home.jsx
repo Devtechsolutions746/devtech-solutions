@@ -1,28 +1,24 @@
 import Seo from '../components/Seo';
 import Hero from '../sections/Hero';
-import ServicesSection, { TrustBar } from '../sections/ServicesSection';
+import ServicesSection from '../sections/ServicesSection';
 import ProcessSection from '../sections/ProcessSection';
 import FeaturedWork from '../sections/FeaturedWork';
 import TechStackSection, { WhyUs } from '../sections/TechStackSection';
-import { CtaBand, FaqSection, TestimonialsSection } from '../sections/Closing';
-import BlogTeaser from '../sections/BlogTeaser';
+import { CtaBand, FaqSection } from '../sections/Closing';
 
 export default function Home() {
   return (
     <>
       <Seo
-        title="Software Development, AI & Cloud Engineering"
-        description="DevTech Solutions builds custom software, AI products, mobile apps and cloud platforms for teams that need results. Scoped honestly, shipped every two weeks."
+        title="Healthcare Software and Digital Products"
+        description="Healthcare software, web applications and AI automation, built and supported by a software developer with 4+ years of experience."
       />
       <Hero />
-      <TrustBar />
       <ServicesSection />
       <ProcessSection />
       <FeaturedWork />
       <WhyUs />
       <TechStackSection />
-      <TestimonialsSection />
-      <BlogTeaser />
       <FaqSection />
       <CtaBand />
     </>

@@ -160,7 +160,7 @@ Open <http://localhost:5173>.
 | Folder | Command | Description |
 |---|---|---|
 | `client` | `npm run dev` | Dev server with hot reload (port 5173) |
-| `client` | `npm run build` | Production build into `client/dist` |
+| `client` | `npm run build` | Production build and static pre-rendered routes into `client/dist` |
 | `client` | `npm run preview` | Preview the production build (port 4173) |
 | `server` | `npm run dev` | API with auto-restart on file changes |
 | `server` | `npm start` | API for production |
@@ -248,7 +248,7 @@ flowchart LR
 
 ### Cloudflare Workers (frontend + API)
 
-The Cloudflare deployment uses the Worker in `cloudflare/worker.js`, static assets from `client/dist`, and D1 for new form submissions. The existing MongoDB data is not migrated. The legacy Express API remains available for Vercel deployments.
+The Cloudflare deployment uses the Worker in `cloudflare/worker.js`, static assets from `client/dist`, and D1 for new form submissions. The client build pre-renders the public site routes as HTML for search indexing. The existing MongoDB data is not migrated. The legacy Express API remains available for Vercel deployments.
 
 1. Install dependencies and authenticate with Wrangler:
    ```powershell
