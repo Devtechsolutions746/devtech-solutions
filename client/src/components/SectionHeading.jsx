@@ -24,7 +24,7 @@ export default function SectionHeading({
       )}
 
       <Reveal delay={0.05}>
-        <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl md:text-[2.75rem]">
+        <h2 className="text-section font-extrabold tracking-tight">
           {title} {highlight && <span className="gradient-text">{highlight}</span>}
         </h2>
       </Reveal>

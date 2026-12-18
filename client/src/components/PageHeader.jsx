@@ -44,7 +44,7 @@ export default function PageHeader({ eyebrow, title, highlight, description, cru
           )}
 
           <Reveal delay={0.05}>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+            <h1 className="mt-5 text-display font-extrabold tracking-tight">
               {title} {highlight && <span className="gradient-text">{highlight}</span>}
             </h1>
           </Reveal>

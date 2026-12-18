@@ -9,6 +9,20 @@ export default {
       screens: { '2xl': '1280px' },
     },
     extend: {
+      fontSize: {
+        xs: ['clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem)', { lineHeight: '1.4' }],
+        sm: ['clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem)', { lineHeight: '1.45' }],
+        base: ['clamp(0.9375rem, 0.9rem + 0.2vw, 1rem)', { lineHeight: '1.5' }],
+        lg: ['clamp(1rem, 0.95rem + 0.25vw, 1.125rem)', { lineHeight: '1.5' }],
+        xl: ['clamp(1.0625rem, 1rem + 0.3125vw, 1.25rem)', { lineHeight: '1.45' }],
+        '2xl': ['clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem)', { lineHeight: '1.3' }],
+        '3xl': ['clamp(1.5rem, 1.25rem + 1.25vw, 1.875rem)', { lineHeight: '1.2' }],
+        '4xl': ['clamp(1.75rem, 1.4rem + 1.75vw, 2.25rem)', { lineHeight: '1.12' }],
+        '5xl': ['clamp(2rem, 1.5rem + 2.5vw, 3rem)', { lineHeight: '1.08' }],
+        '6xl': ['clamp(2.5rem, 2rem + 2.5vw, 3.75rem)', { lineHeight: '1.05' }],
+        display: ['clamp(2.1rem, 1.5rem + 3vw, 3.75rem)', { lineHeight: '1.08' }],
+        section: ['clamp(1.75rem, 1.25rem + 2.5vw, 2.75rem)', { lineHeight: '1.15' }],
+      },
       colors: {
         // Sampled directly from the DevTech Solutions logo artwork.
         brand: {
