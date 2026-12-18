@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="50" x2="1090" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102B43"/>
+      <stop offset="1" stop-color="#14586B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="390" y1="230" x2="950" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#48D3C4"/>
+      <stop offset="1" stop-color="#A5DD43"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="32" fill="url(#background)"/>
+  <circle cx="1050" cy="104" r="220" fill="#56D6C1" fill-opacity=".12"/>
+  <circle cx="110" cy="660" r="180" fill="#A5DD43" fill-opacity=".09"/>
+  <rect x="104" y="76" width="992" height="568" rx="28" fill="#F7FAFC"/>
+  <path d="M132 76h226v568H132a28 28 0 0 1-28-28V104a28 28 0 0 1 28-28Z" fill="#102B43"/>
+  <rect x="145" y="105" width="40" height="40" rx="12" fill="url(#accent)"/>
+  <path d="M158 117h15a5 5 0 0 1 0 10h-15a5 5 0 0 1 0-10Zm0 10h11a5 5 0 0 1 0 10h-11a5 5 0 0 1 0-10Z" fill="#102B43"/>
+  <text x="198" y="132" fill="#F7FAFC" font-family="Arial,sans-serif" font-size="21" font-weight="700">Buizz</text>
+  <rect x="145" y="183" width="174" height="42" rx="11" fill="#1D5265"/>
+  <rect x="161" y="198" width="12" height="12" rx="3" fill="#72DCCA"/>
+  <rect x="186" y="199" width="76" height="8" rx="4" fill="#F7FAFC"/>
+  <g fill="#B4C4D0" font-family="Arial,sans-serif" font-size="13">
+    <text x="186" y="273">API services</text>
+    <text x="186" y="319">Payments</text>
+    <text x="186" y="365">Access roles</text>
+    <text x="186" y="411">Deployment</text>
+  </g>
+  <g fill="#7293A3">
+    <rect x="161" y="261" width="12" height="12" rx="3"/>
+    <rect x="161" y="307" width="12" height="12" rx="3"/>
+    <rect x="161" y="353" width="12" height="12" rx="3"/>
+    <rect x="161" y="399" width="12" height="12" rx="3"/>
+  </g>
+  <text x="398" y="137" fill="#183247" font-family="Arial,sans-serif" font-size="23" font-weight="700">Backend platform</text>
+  <text x="398" y="164" fill="#718394" font-family="Arial,sans-serif" font-size="13">APIs · payment processing · role-based access</text>
+  <rect x="398" y="196" width="640" height="104" rx="16" fill="#E9F3F4"/>
+  <circle cx="444" cy="248" r="23" fill="#D1F2E9"/>
+  <path d="M434 248h20m-10-10v20" stroke="#148B78" stroke-width="3" stroke-linecap="round"/>
+  <text x="484" y="240" fill="#254357" font-family="Arial,sans-serif" font-size="15" font-weight="700">API development</text>
+  <text x="484" y="264" fill="#718394" font-family="Arial,sans-serif" font-size="12">Backend services for a separately developed frontend</text>
+  <rect x="398" y="324" width="304" height="176" rx="16" fill="#fff" stroke="#DCE6EA"/>
+  <text x="422" y="358" fill="#254357" font-family="Arial,sans-serif" font-size="14" font-weight="700">Payment integration</text>
+  <rect x="422" y="382" width="256" height="1" fill="#E4EBEE"/>
+  <rect x="422" y="402" width="30" height="30" rx="8" fill="#E4F6F1"/>
+  <path d="M429 416h16m-13-5h10m-9 10h8" stroke="#168A75" stroke-width="2" stroke-linecap="round"/>
+  <rect x="464" y="407" width="130" height="7" rx="3.5" fill="#96A8B3"/>
+  <rect x="464" y="422" width="92" height="6" rx="3" fill="#D1DCE1"/>
+  <rect x="422" y="452" width="30" height="30" rx="8" fill="#EDF1FC"/>
+  <path d="M430 466h14m-7-7v14" stroke="#5771BD" stroke-width="2" stroke-linecap="round"/>
+  <rect x="464" y="457" width="118" height="7" rx="3.5" fill="#96A8B3"/>
+  <rect x="464" y="472" width="78" height="6" rx="3" fill="#D1DCE1"/>
+  <rect x="720" y="324" width="318" height="176" rx="16" fill="#fff" stroke="#DCE6EA"/>
+  <text x="744" y="358" fill="#254357" font-family="Arial,sans-serif" font-size="14" font-weight="700">Role-based access</text>
+  <rect x="744" y="382" width="270" height="1" fill="#E4EBEE"/>
+  <rect x="744" y="401" width="270" height="34" rx="8" fill="#F2F7F8"/>
+  <circle cx="762" cy="418" r="7" fill="#28A98F"/>
+  <rect x="780" y="414" width="98" height="7" rx="3.5" fill="#738793"/>
+  <rect x="955" y="410" width="43" height="16" rx="8" fill="#D1F2E9"/>
+  <rect x="744" y="445" width="270" height="34" rx="8" fill="#F2F7F8"/>
+  <circle cx="762" cy="462" r="7" fill="#5D7EC6"/>
+  <rect x="780" y="458" width="82" height="7" rx="3.5" fill="#738793"/>
+  <rect x="955" y="454" width="43" height="16" rx="8" fill="#E5EAF9"/>
+  <rect x="398" y="522" width="640" height="72" rx="14" fill="#EAF4EC"/>
+  <circle cx="432" cy="558" r="12" fill="#2DA777"/>
+  <path d="m426 558 4 4 8-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="458" y="554" fill="#254357" font-family="Arial,sans-serif" font-size="13" font-weight="700">Deployment and handover</text>
+  <text x="458" y="574" fill="#718394" font-family="Arial,sans-serif" font-size="11">Frontend development was outside the project scope</text>
+  <text x="145" y="610" fill="#AFC2CE" font-family="Arial,sans-serif" font-size="11">Illustrative project artwork · not a product screenshot</text>
+</svg>

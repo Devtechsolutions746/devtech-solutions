@@ -139,16 +139,20 @@ export default function ProjectDetail() {
                   ))}
                 </ul>
 
-                <h3 className="mt-7 text-sm font-bold uppercase tracking-wider text-ink-400">
-                  Technology
-                </h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span key={tech} className="chip">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {project.stack.length > 0 && (
+                  <>
+                    <h3 className="mt-7 text-sm font-bold uppercase tracking-wider text-ink-400">
+                      Technology
+                    </h3>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <span key={tech} className="chip">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                )}
 
                 <Link to="/contact" className="btn-primary mt-7 w-full">
                   Build something similar <ArrowRight size={15} />

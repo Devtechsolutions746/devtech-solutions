@@ -48,6 +48,30 @@ export const projects = [
     metrics: [],
   },
   {
+    slug: 'buizz-platform-development',
+    title: 'Buizz.com Backend & API Development',
+    client: 'Buizz',
+    category: 'Web Platform',
+    featured: false,
+    tagline: 'Backend APIs, payments, access control and deployment',
+    cover: 'from-brand-500 via-accent-blue to-accent-green',
+    image: '/images/projects/buizz-platform.svg',
+    imageAlt: 'Illustrative backend services dashboard for Buizz',
+    imageLabel: 'Illustrative visual',
+    liveUrl: 'https://buizz.com/',
+    summary:
+      'Backend API development, payment integration, role-based access and deployment for Buizz.com. Frontend development was outside DevTech Solutions’ scope.',
+    challenge:
+      'Develop backend capabilities to support a separately developed frontend, including APIs, payment processing and role-based permissions.',
+    approach:
+      'Developed backend APIs, integrated payment processing, implemented role-based access controls and handled deployment. Frontend development was outside DevTech Solutions’ scope.',
+    outcome:
+      'Delivered backend API development, payment integration, role-based access and deployment. The frontend was developed separately.',
+    services: ['Backend API Development', 'Payment Integration', 'Role-Based Access', 'Deployment'],
+    stack: [],
+    metrics: [],
+  },
+  {
     slug: 'manjeet-pride-group',
     title: 'Manjeet Pride Group API Integration',
     client: 'Manjeet Pride Group',

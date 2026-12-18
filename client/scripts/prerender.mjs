@@ -62,6 +62,12 @@ const pages = [
     description: 'API and database integration work for Manjeet Pride Group’s live real-estate website.',
   },
   {
+    path: '/work/buizz-platform-development',
+    title: 'Buizz.com Backend & API Development',
+    description:
+      'Backend API development, payment integration, role-based access and deployment for Buizz.com. Frontend development was outside DevTech Solutions’ scope.',
+  },
+  {
     path: '/insights',
     title: 'Insights',
     description: 'Practical notes on healthcare software workflows, product scoping and API integrations from DevTech Solutions.',
