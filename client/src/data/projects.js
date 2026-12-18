@@ -55,9 +55,9 @@ export const projects = [
     featured: false,
     tagline: 'Backend-to-frontend integration and production support',
     cover: 'from-accent-amber via-brand-500 to-accent-blue',
-    image: '/images/projects/manjeet-pride.svg',
-    imageAlt: 'Illustrative real estate website and property listing artwork',
-    imageLabel: 'Illustrative visual',
+    image: '/images/projects/manjeet-pride-live.jpg',
+    imageAlt: 'One World residential development page on the live Manjeet Pride Group website',
+    imageLabel: 'Live website screenshot',
     liveUrl: 'https://manjeetpridegroup.com/',
     summary:
       'API and database integration work for Manjeet Pride Group’s live real-estate website.',
