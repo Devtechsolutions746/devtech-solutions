@@ -4,6 +4,7 @@ import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import ServiceCard from '../components/ServiceCard';
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal';
+import ServiceCodePreview from '../components/ServiceCodePreview';
 import ProcessSection from '../sections/ProcessSection';
 import { CtaBand, FaqSection } from '../sections/Closing';
 import { services } from '../data/services';
@@ -32,6 +33,8 @@ export default function Services() {
           </Link>
         </div>
       </PageHeader>
+
+      <ServiceCodePreview />
 
       <section className="pb-6">
         <div className="container">
