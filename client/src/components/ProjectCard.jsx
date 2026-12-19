@@ -9,12 +9,12 @@ export default function ProjectCard({ project, featured = false }) {
         featured ? 'lg:flex-row' : ''
       }`}
     >
-      <div
-        className={`relative overflow-hidden bg-gradient-to-br ${project.cover} ${
-          featured ? 'aspect-[16/10] lg:aspect-[4/3] lg:w-[46%]' : 'aspect-[16/10]'
-        }`}
-      >
-        {project.image && (
+      {project.image ? (
+        <div
+          className={`relative overflow-hidden bg-gradient-to-br ${project.cover} ${
+            featured ? 'aspect-[16/10] lg:aspect-[4/3] lg:w-[46%]' : 'aspect-[16/10]'
+          }`}
+        >
           <img
             src={project.image}
             alt={project.imageAlt || ''}
@@ -22,24 +22,30 @@ export default function ProjectCard({ project, featured = false }) {
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-        )}
-        <div className="absolute inset-0 bg-grid bg-grid opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-grid bg-grid opacity-25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
 
-        <span className="absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-          {project.category}
-        </span>
-        {project.imageLabel && (
-          <span className="absolute bottom-4 right-4 rounded-full bg-ink-950/65 px-3 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">
-            {project.imageLabel}
+          <span className="absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+            {project.category}
           </span>
-        )}
-        {(project.year || project.duration) && (
-          <span className="absolute bottom-4 left-4 text-xs font-semibold text-white/85">
-            {[project.year, project.duration].filter(Boolean).join(' · ')}
-          </span>
-        )}
-      </div>
+          {project.imageLabel && (
+            <span className="absolute bottom-4 right-4 rounded-full bg-ink-950/65 px-3 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">
+              {project.imageLabel}
+            </span>
+          )}
+          {(project.year || project.duration) && (
+            <span className="absolute bottom-4 left-4 text-xs font-semibold text-white/85">
+              {[project.year, project.duration].filter(Boolean).join(' · ')}
+            </span>
+          )}
+        </div>
+      ) : (
+        project.screenshotUnavailable && (
+          <p className="border-b border-ink-200 bg-ink-50 px-6 py-3 text-xs leading-relaxed text-ink-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300">
+            {project.screenshotUnavailable}
+          </p>
+        )
+      )}
 
       {/* Body */}
       <div className={`flex flex-1 flex-col p-6 ${featured ? 'lg:p-8' : ''}`}>

@@ -64,47 +64,57 @@ export default function ProjectDetail() {
         </div>
       </PageHeader>
 
-      <section className="pb-12">
-        <div className="container">
-          <Reveal>
-            <div
-              className={`relative aspect-[16/10] overflow-hidden rounded-3xl bg-gradient-to-br sm:aspect-[21/9] ${project.cover}`}
-            >
-              {project.image && (
+      {project.image ? (
+        <section className="pb-12">
+          <div className="container">
+            <Reveal>
+              <div
+                className={`relative aspect-[16/10] overflow-hidden rounded-3xl bg-gradient-to-br sm:aspect-[21/9] ${project.cover}`}
+              >
                 <img
                   src={project.image}
                   alt={project.imageAlt || ''}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
-              )}
-              <div className="absolute inset-0 bg-grid bg-grid opacity-25" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
-              {project.imageLabel && (
-                <span className="absolute bottom-4 right-4 rounded-full bg-ink-950/65 px-3 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">
-                  {project.imageLabel}
-                </span>
-              )}
-            </div>
-          </Reveal>
-
-          {project.metrics.length > 0 && (
-            <Reveal delay={0.08}>
-              <div className="surface -mt-10 mx-auto grid max-w-4xl grid-cols-2 divide-ink-200 overflow-hidden md:grid-cols-4 md:divide-x dark:divide-white/10">
-                {project.metrics.map((m) => (
-                  <div key={m.label} className="px-5 py-6 text-center">
-                    <p className="gradient-text font-display text-2xl font-extrabold md:text-3xl">
-                      {m.value}
-                    </p>
-                    <p className="mt-1 text-[12px] leading-snug text-ink-500 dark:text-ink-400">
-                      {m.label}
-                    </p>
-                  </div>
-                ))}
+                <div className="absolute inset-0 bg-grid bg-grid opacity-25" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
+                {project.imageLabel && (
+                  <span className="absolute bottom-4 right-4 rounded-full bg-ink-950/65 px-3 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">
+                    {project.imageLabel}
+                  </span>
+                )}
               </div>
             </Reveal>
-          )}
-        </div>
-      </section>
+
+            {project.metrics.length > 0 && (
+              <Reveal delay={0.08}>
+                <div className="surface -mt-10 mx-auto grid max-w-4xl grid-cols-2 divide-ink-200 overflow-hidden md:grid-cols-4 md:divide-x dark:divide-white/10">
+                  {project.metrics.map((m) => (
+                    <div key={m.label} className="px-5 py-6 text-center">
+                      <p className="gradient-text font-display text-2xl font-extrabold md:text-3xl">
+                        {m.value}
+                      </p>
+                      <p className="mt-1 text-[12px] leading-snug text-ink-500 dark:text-ink-400">
+                        {m.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      ) : (
+        project.screenshotUnavailable && (
+          <section className="pb-12">
+            <div className="container">
+              <p className="rounded-xl border border-ink-200 bg-ink-50 px-5 py-4 text-sm leading-relaxed text-ink-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300">
+                {project.screenshotUnavailable}
+              </p>
+            </div>
+          </section>
+        )
+      )}
 
       {/* story */}
       <section className="pb-8">
