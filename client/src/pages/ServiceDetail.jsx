@@ -6,8 +6,6 @@ import Reveal, { RevealGroup, RevealItem } from '../components/Reveal';
 import Icon from '../components/Icon';
 import { CtaBand } from '../sections/Closing';
 import { getService, services } from '../data/services';
-import { projects } from '../data/projects';
-import ProjectCard from '../components/ProjectCard';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -16,7 +14,6 @@ export default function ServiceDetail() {
   if (!service) return <Navigate to="/services" replace />;
 
   const related = services.filter((s) => s.slug !== slug).slice(0, 3);
-  const cases = projects.filter((p) => p.services.includes(service.title)).slice(0, 2);
 
   return (
     <>
@@ -100,25 +97,6 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
-
-      {cases.length > 0 && (
-        <section className="section bg-ink-50/60 dark:bg-white/[0.02]">
-          <div className="container">
-            <Reveal>
-              <h2 className="text-3xl font-extrabold sm:text-4xl">
-                Where we have <span className="gradient-text">done this</span>
-              </h2>
-            </Reveal>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {cases.map((project, i) => (
-                <Reveal key={project.slug} delay={i * 0.08}>
-                  <ProjectCard project={project} />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="section">
         <div className="container">

@@ -2,6 +2,13 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 
+const capabilities = [
+  'Healthcare and business web applications',
+  'API and database integrations',
+  'Workflow automation and cloud deployment',
+  'Maintenance and performance support',
+];
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pb-16 pt-28 sm:pb-20 md:pt-36 lg:pb-28 lg:pt-40">
@@ -73,40 +80,28 @@ export default function Hero() {
           className="relative lg:col-span-5"
         >
           <div className="pointer-events-none absolute -inset-5 rounded-[2rem] bg-brand-soft opacity-80 blur-2xl" />
-          <Link
-            to="/work/medisync-hospital-erp"
-            aria-label="View the MediSync hospital management project"
-            className="surface group relative block overflow-hidden rounded-2xl p-2 shadow-lift"
-          >
-            <div className="overflow-hidden rounded-xl bg-ink-100 dark:bg-ink-900">
-              <img
-                src="/images/projects/medisync-live.png"
-                alt="MediSync hospital management application sign-in screen"
-                width="1440"
-                height="900"
-                loading="eager"
-                decoding="async"
-                className="aspect-[16/11] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </div>
-            <div className="flex items-center justify-between gap-4 px-3 py-4 sm:px-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
-                  Selected project
-                </p>
-                <p className="mt-1 font-semibold text-ink-900 dark:text-white">
-                  MediSync Hospital Management System
-                </p>
-              </div>
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white dark:bg-white/10 dark:text-brand-200">
-                <ArrowRight size={18} aria-hidden="true" />
-              </span>
-            </div>
-            <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-ink-950/75 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-green" />
-              Live product screenshot
-            </span>
-          </Link>
+          <div className="surface relative rounded-2xl p-6 shadow-lift sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 dark:text-brand-300">
+              Project support
+            </p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+              From requirements to handover
+            </h2>
+            <ul className="mt-6 space-y-4">
+              {capabilities.map((capability) => (
+                <li
+                  key={capability}
+                  className="flex items-start gap-3 text-sm leading-6 text-ink-700 dark:text-ink-200"
+                >
+                  <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-accent-green" aria-hidden="true" />
+                  {capability}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7 border-t border-ink-200 pt-5 text-sm leading-6 text-ink-600 dark:border-white/10 dark:text-ink-300">
+              Scope, deliverables and pricing are discussed before development starts.
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>

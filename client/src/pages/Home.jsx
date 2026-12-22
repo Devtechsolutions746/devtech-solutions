@@ -3,7 +3,6 @@ import Hero from '../sections/Hero';
 import StatsStrip from '../components/StatsStrip';
 import ServicesSection from '../sections/ServicesSection';
 import ProcessSection from '../sections/ProcessSection';
-import FeaturedWork from '../sections/FeaturedWork';
 import TechStackSection, { WhyUs } from '../sections/TechStackSection';
 import { CtaBand, FaqSection } from '../sections/Closing';
 
@@ -17,7 +16,6 @@ export default function Home() {
       <Hero />
       <StatsStrip />
       <ServicesSection />
-      <FeaturedWork />
       <ProcessSection />
       <WhyUs />
       <TechStackSection />
