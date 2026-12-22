@@ -1,21 +1,14 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
-
-const capabilities = [
-  'Healthcare web and software development',
-  'API and database integrations',
-  'AI automation and cloud deployment',
-  'Live maintenance and performance optimization',
-];
+import { ArrowRight, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+    <section className="relative overflow-hidden pb-16 pt-28 sm:pb-20 md:pt-36 lg:pb-28 lg:pt-40">
       <div className="pointer-events-none absolute inset-0 bg-grid bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_50%_0%,#000,transparent_70%)]" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand-soft blur-3xl" />
+      <div className="pointer-events-none absolute -right-36 top-0 h-[520px] w-[700px] rounded-full bg-brand-soft blur-3xl" />
 
-      <div className="container relative grid items-center gap-14 lg:grid-cols-12">
+      <div className="container relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <motion.span
             initial={{ opacity: 0, y: 12 }}
@@ -23,73 +16,97 @@ export default function Hero() {
             transition={{ duration: 0.5 }}
             className="eyebrow"
           >
-            <Sparkles size={12} />
-            Healthcare software and product engineering
+            <Sparkles size={12} aria-hidden="true" />
+            Healthcare software · Chhatrapati Sambhajinagar
           </motion.span>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="mt-6 text-display font-extrabold tracking-tight"
+            className="mt-6 max-w-3xl text-balance text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.06] tracking-[-0.045em]"
           >
-            Software that helps healthcare teams
-            <span className="gradient-text"> get work done.</span>
+            Custom software for healthcare teams —
+            <span className="gradient-text"> designed, shipped and supported.</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.14 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-ink-600 md:text-lg dark:text-ink-300"
+            className="mt-6 max-w-2xl text-base leading-7 text-ink-600 md:text-lg md:leading-8 dark:text-ink-300"
           >
-            I build web and software products, connect APIs and databases, automate workflows with
-            AI, and support products after launch. I bring 4+ years of software development
-            experience across deployment, maintenance and performance optimization. Based in
-            Chhatrapati Sambhajinagar, Maharashtra.
+            Healthcare and business web applications, API integrations and workflow automation —
+            with project scope and deliverables agreed before development starts.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.22 }}
-            className="mt-9 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-col gap-3 min-[440px]:flex-row"
           >
             <Link to="/contact" className="btn-primary">
-              Discuss your project <ArrowRight size={16} />
+              Discuss your project <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link to="/work" className="btn-ghost">
-              View selected work
+              See the work
             </Link>
           </motion.div>
+
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-600 dark:text-ink-300">
+            <span className="inline-flex items-center gap-2">
+              <CheckCircle2 size={16} className="shrink-0 text-accent-green" aria-hidden="true" />
+              4+ years of software development experience
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <MapPin size={16} className="shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+              Chhatrapati Sambhajinagar, Maharashtra
+            </span>
+          </div>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="lg:col-span-5"
+          className="relative lg:col-span-5"
         >
-          <div className="surface p-6 md:p-8">
-            <p className="text-sm font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
-              How I can help
-            </p>
-            <h2 className="mt-3 text-2xl font-extrabold">From product idea to live support</h2>
-            <ul className="mt-6 space-y-4">
-              {capabilities.map((capability) => (
-                <li
-                  key={capability}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300"
-                >
-                  <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-accent-green" />
-                  {capability}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-7 border-t border-ink-200 pt-5 text-sm text-ink-600 dark:border-white/10 dark:text-ink-300">
-              Work directly with the developer from discussion through delivery and ongoing care.
-            </p>
-          </div>
+          <div className="pointer-events-none absolute -inset-5 rounded-[2rem] bg-brand-soft opacity-80 blur-2xl" />
+          <Link
+            to="/work/medisync-hospital-erp"
+            aria-label="View the MediSync hospital management project"
+            className="surface group relative block overflow-hidden rounded-2xl p-2 shadow-lift"
+          >
+            <div className="overflow-hidden rounded-xl bg-ink-100 dark:bg-ink-900">
+              <img
+                src="/images/projects/medisync-live.png"
+                alt="MediSync hospital management application sign-in screen"
+                width="1440"
+                height="900"
+                loading="eager"
+                decoding="async"
+                className="aspect-[16/11] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-4 px-3 py-4 sm:px-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
+                  Selected project
+                </p>
+                <p className="mt-1 font-semibold text-ink-900 dark:text-white">
+                  MediSync Hospital Management System
+                </p>
+              </div>
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white dark:bg-white/10 dark:text-brand-200">
+                <ArrowRight size={18} aria-hidden="true" />
+              </span>
+            </div>
+            <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-ink-950/75 px-3 py-1.5 text-xs font-medium text-white backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-green" />
+              Live product screenshot
+            </span>
+          </Link>
         </motion.div>
       </div>
     </section>

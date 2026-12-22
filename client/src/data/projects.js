@@ -59,7 +59,7 @@ export const projects = [
     imageAlt: '',
     imageLabel: null,
     screenshotUnavailable:
-      'Live screenshot unavailable — buizz.com did not respond when checked.',
+      'No live screenshot is currently available for this project.',
     liveUrl: 'https://buizz.com/',
     summary:
       'Backend API development, payment integration, role-based access and deployment for Buizz.com. Frontend development was outside DevTech Solutions’ scope.',

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import Accordion from '../components/Accordion';
 import Reveal from '../components/Reveal';
@@ -52,22 +52,25 @@ export function CtaBand() {
                 <span className="gradient-text">next project</span>
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink-300">
-                Share what you are building and the kind of help you need. We can discuss the
-                requirements, scope and pricing.
+                Share what you are building or where you need help. We can discuss requirements,
+                scope and pricing before work begins.
               </p>
 
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <div className="mt-9 flex flex-col justify-center gap-3 min-[440px]:flex-row">
                 <Link to="/contact" className="btn-primary">
-                  Request a consultation <ArrowRight size={16} />
+                  Discuss your project <ArrowRight size={16} />
                 </Link>
-                <Link
-                  to="/contact"
-                  className="btn border border-white/20 bg-white/5 text-white hover:-translate-y-0.5 hover:bg-white/10"
+                <a
+                  href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+                    "Hi DevTech Solutions, I'd like to discuss a project.",
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn border border-white/25 bg-white/5 text-white hover:-translate-y-0.5 hover:bg-white/10"
                 >
-                  Request project pricing <ArrowRight size={15} />
-                </Link>
+                  <MessageCircle size={15} /> WhatsApp us
+                </a>
               </div>
-
             </div>
           </div>
         </Reveal>

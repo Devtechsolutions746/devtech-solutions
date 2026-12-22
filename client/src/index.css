@@ -53,7 +53,7 @@
 
 @layer components {
   .section {
-    @apply py-20 md:py-28;
+    @apply py-16 md:py-20 lg:pb-24 lg:pt-[120px];
   }
 
   .eyebrow {
@@ -76,7 +76,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold
       transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
@@ -125,8 +125,12 @@
   }
 
   .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift
+    @apply transition-all duration-200 hover:-translate-y-1 hover:shadow-lift
       hover:border-brand-400/50;
+  }
+
+  .section-heading {
+    @apply text-balance text-3xl font-bold tracking-tight sm:text-4xl;
   }
 }
 

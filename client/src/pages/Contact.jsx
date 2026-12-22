@@ -92,9 +92,9 @@ export default function Contact() {
 
       <PageHeader
         eyebrow="Contact"
-        title="Tell us the problem,"
-        highlight="not the solution"
-        description="Describe what you are building or where you need help. Share the requirements and we can discuss scope and pricing."
+        title="Tell us what you need"
+        highlight="built or improved"
+        description="Share the product, workflow or issue you want help with. We can discuss possible scope, deliverables and pricing before work begins."
         crumbs={[{ label: 'Contact' }]}
       />
 
@@ -168,7 +168,7 @@ export default function Contact() {
                           key={b}
                           type="button"
                           onClick={() => setForm((f) => ({ ...f, budget: b }))}
-                          className={`rounded-xl border px-3.5 py-2 text-[13px] font-semibold transition ${
+                          className={`min-h-11 rounded-xl border px-3.5 py-2 text-[13px] font-semibold transition ${
                             form.budget === b
                               ? 'border-brand-400 bg-brand-500/10 text-brand-600 dark:text-brand-300'
                               : 'border-ink-200 text-ink-500 hover:border-brand-300 dark:border-white/10 dark:text-ink-400'
@@ -188,7 +188,7 @@ export default function Contact() {
                           key={t}
                           type="button"
                           onClick={() => setForm((f) => ({ ...f, timeline: t }))}
-                          className={`rounded-xl border px-3.5 py-2 text-[13px] font-semibold transition ${
+                          className={`min-h-11 rounded-xl border px-3.5 py-2 text-[13px] font-semibold transition ${
                             form.timeline === t
                               ? 'border-brand-400 bg-brand-500/10 text-brand-600 dark:text-brand-300'
                               : 'border-ink-200 text-ink-500 hover:border-brand-300 dark:border-white/10 dark:text-ink-400'
@@ -240,7 +240,7 @@ export default function Contact() {
           <div className="space-y-5 lg:col-span-5">
             <Reveal direction="left">
               <div className="surface p-6">
-                <h3 className="text-lg font-bold">Reach us directly</h3>
+                <h3 className="text-lg font-bold">Choose how to get in touch</h3>
                 <div className="mt-5 space-y-3">
                   {channels.map((c) => (
                     <a
@@ -276,11 +276,11 @@ export default function Contact() {
                 <p className="mt-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
                   {site.location}
                 </p>
-                <div className="mt-5 aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br from-brand-500/20 via-accent-blue/15 to-accent-green/20">
-                  <div className="flex h-full w-full items-center justify-center bg-grid bg-grid">
-                    <span className="flex max-w-[90%] items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-center text-xs font-bold text-ink-700 backdrop-blur dark:bg-ink-900/80 dark:text-white">
-                      <MapPin size={13} className="shrink-0 text-brand-500" /> {site.location}
-                    </span>
+                <div className="mt-5 flex items-start gap-3 rounded-xl border border-ink-200 bg-ink-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-brand-600 dark:text-brand-300" />
+                  <div>
+                    <p className="font-semibold text-ink-800 dark:text-ink-100">{site.location}</p>
+                    <p className="mt-1 text-sm text-ink-600 dark:text-ink-300">Based in Maharashtra, India.</p>
                   </div>
                 </div>
               </div>

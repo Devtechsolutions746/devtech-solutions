@@ -17,8 +17,8 @@ export default function Home() {
       <Hero />
       <StatsStrip />
       <ServicesSection />
-      <ProcessSection />
       <FeaturedWork />
+      <ProcessSection />
       <WhyUs />
       <TechStackSection />
       <FaqSection />

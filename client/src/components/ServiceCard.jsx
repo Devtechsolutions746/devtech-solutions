@@ -30,16 +30,14 @@ export default function ServiceCard({ service, index = 0 }) {
         {service.summary}
       </p>
 
-      <div className="relative mt-5 flex flex-wrap gap-1.5">
-        {service.stack.slice(0, 4).map((tech) => (
-          <span key={tech} className="chip">
-            {tech}
-          </span>
-        ))}
-      </div>
+      {service.startingPrice && (
+        <p className="relative mt-4 text-sm font-semibold text-brand-700 dark:text-brand-300">
+          Starts at {service.startingPrice}
+        </p>
+      )}
 
       <div className="relative mt-5 flex items-center justify-between border-t border-ink-200 pt-4 dark:border-white/10">
-        <span className="text-sm font-semibold text-ink-600 dark:text-ink-300">View service details</span>
+        <span className="text-sm font-semibold text-ink-700 dark:text-ink-200">Who it&apos;s for &amp; what&apos;s included</span>
         <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ink-100 text-ink-500 transition-all group-hover:bg-brand-gradient group-hover:text-white dark:bg-white/5 dark:text-ink-300">
           <ArrowUpRight size={15} />
         </span>

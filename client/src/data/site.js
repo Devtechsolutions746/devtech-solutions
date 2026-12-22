@@ -22,10 +22,9 @@ export const navLinks = [
 ];
 
 export const companyStats = [
-  { value: '120+', label: 'Products shipped' },
-  { value: '38+', label: 'Active clients' },
-  { value: '14', label: 'Countries served' },
-  { value: '98%', label: 'Client retention' },
+  { value: '4+', label: 'Years of software development experience' },
+  { value: '4', label: 'Public project case studies' },
+  { value: 'Chhatrapati Sambhajinagar', label: 'Based in Maharashtra, India' },
 ];
 
 export const industries = [

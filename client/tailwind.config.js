@@ -5,8 +5,8 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: { DEFAULT: '1.25rem', lg: '2rem' },
-      screens: { '2xl': '1280px' },
+      padding: { DEFAULT: '1.25rem', md: '3rem', lg: '4rem' },
+      screens: { xl: '1200px', '2xl': '1200px' },
     },
     extend: {
       fontSize: {

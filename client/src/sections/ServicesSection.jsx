@@ -10,10 +10,10 @@ export default function ServicesSection() {
     <section className="section">
       <div className="container">
         <SectionHeading
-          eyebrow="What we do"
-          title="Healthcare-focused software,"
-          highlight="from design to deployment"
-          description="Work directly with an experienced developer on product design, web and software development, AI automation, cloud deployment and ongoing maintenance."
+          eyebrow="Services"
+          title="Software shaped around"
+          highlight="your team's workflow"
+          description="Explore practical software, integration, design and support services. Each engagement starts with a clear discussion of users, scope and deliverables."
         />
 
         <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

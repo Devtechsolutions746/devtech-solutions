@@ -103,7 +103,7 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-ink-200
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-ink-200
                 bg-white text-ink-700 lg:hidden dark:border-white/10 dark:bg-white/5 dark:text-white"
             >
               {open ? <X size={18} /> : <Menu size={18} />}

@@ -65,7 +65,8 @@ export const services = [
     title: 'UI/UX Design',
     tagline: 'Product interfaces with a clear scope',
     summary:
-      'For teams planning or improving a digital product. UI/UX design starts at ₹8,000; deliverables and scope are agreed before work begins.',
+      'For teams planning or improving a digital product. Deliverables and scope are agreed before work begins.',
+    startingPrice: '₹8,000',
     accent: 'from-accent-amber to-accent-rose',
     overview:
       'Discuss the product, users and design needs. The project scope and handoff deliverables are agreed before design work begins.',
