@@ -1,29 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useScrolled } from '../lib/hooks';
 import { site } from '../data/site';
 
 export default function FloatingActions() {
   const visible = useScrolled(420);
   const mobileVisible = useScrolled(600);
-  const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    "Hi DevTech Solutions, I'd like to discuss a project.",
-  )}`;
-
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-[60] hidden flex-col gap-3 md:flex">
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent-green text-white shadow-lift transition hover:scale-105"
-        >
-          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent-green/40" />
-          <MessageCircle size={20} className="relative" />
-        </a>
-
+      <div className="fixed bottom-20 right-5 z-[60] hidden flex-col gap-3 md:flex">
         <AnimatePresence>
           {visible && (
             <motion.button
@@ -57,15 +43,12 @@ export default function FloatingActions() {
               <Phone size={16} aria-hidden="true" />
               Call
             </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent-green px-4 text-sm font-semibold text-white"
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white"
             >
-              <MessageCircle size={16} aria-hidden="true" />
-              WhatsApp
-            </a>
+              Contact
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

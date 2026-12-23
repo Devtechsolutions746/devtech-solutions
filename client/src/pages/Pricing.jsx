@@ -6,45 +6,63 @@ import Reveal from '../components/Reveal';
 import { CtaBand } from '../sections/Closing';
 import { site } from '../data/site';
 
-const websitePackages = [
+const businessPackages = [
   {
-    name: 'Launch website',
-    price: '₹5,999',
-    detail: 'One-time starting price',
-    description: 'For a small business that needs a clear, mobile-ready web presence.',
+    slug: 'business-starter',
+    name: 'Business Starter',
+    price: '₹14,999',
+    detail: 'Suggested starting price',
+    description: 'A focused online presence and enquiry path for a local or small business.',
     icon: Globe2,
     features: [
       'Up to 5 pages',
-      'Responsive layout for phone, tablet and desktop',
-      'Contact or WhatsApp enquiry path',
-      'Basic page titles and search metadata',
+      'Responsive website design',
+      'WhatsApp, Maps and contact enquiry path',
+      'Foundational SEO setup',
+      '30-day launch support, scope agreed in proposal',
     ],
   },
   {
-    name: 'Business website',
-    price: '₹9,999',
-    detail: 'One-time starting price',
-    description: 'For a growing business that needs more pages and a stronger enquiry flow.',
+    slug: 'business-growth',
+    name: 'Business Growth',
+    price: '₹39,999',
+    detail: 'Suggested starting price',
+    description: 'For a growing business that needs better lead visibility and follow-up.',
     icon: Code2,
     features: [
-      'Up to 10 pages',
-      'Custom page sections and navigation',
-      'Enquiry form and agreed integrations',
-      'Basic SEO setup and launch checks',
+      'Custom business website',
+      'Admin dashboard and lead management',
+      'CRM integration and WhatsApp notifications, when supported',
+      'Business reports and 60-day support, scoped in proposal',
     ],
     featured: true,
   },
   {
-    name: 'Store or booking site',
-    price: '₹19,999+',
-    detail: 'Scoped to features',
-    description: 'For product listings, appointment requests or a simple online transaction flow.',
+    slug: 'business-automation',
+    name: 'Business Automation',
+    price: '₹79,999+',
+    detail: 'Suggested starting price',
+    description: 'For teams replacing manual processes with connected business software.',
+    icon: PenTool,
+    features: [
+      'Custom business software and workflows',
+      'Employee access and role-based permissions',
+      'Billing, reporting and agreed API integrations',
+      'Cloud deployment scoped to the application',
+    ],
+  },
+  {
+    slug: 'enterprise-transformation',
+    name: 'Enterprise Digital Transformation',
+    price: '₹2,00,000+',
+    detail: 'Discovery-led estimate',
+    description: 'For hospitals and established businesses with multi-team operational needs.',
     icon: ShoppingBag,
     features: [
-      'Product or service listing flow',
-      'Booking or payment integration, if required',
-      'Admin tools and data needs reviewed first',
-      'Third-party and transaction fees are separate',
+      'ERP scope for multiple departments',
+      'Operational dashboards and data workflows',
+      'Payment, AI or third-party integrations as scoped',
+      'Cloud setup and support plan scoped in writing',
     ],
   },
 ];
@@ -54,21 +72,21 @@ export default function Pricing() {
     <>
       <Seo
         title="Pricing"
-        description="Website projects start at ₹5,999 in Chhatrapati Sambhajinagar. Packages are scoped around pages, features and integrations."
+        description="Suggested software package prices and service ranges for DevTech Solutions in Chhatrapati Sambhajinagar. Final scope is agreed in writing."
       />
 
       <PageHeader
         eyebrow="Pricing · Chhatrapati Sambhajinagar"
-        title="Straightforward starting"
-        highlight="prices"
-        description="Local, clearly scoped website options. The final quote is agreed before work begins and depends on content, features and integrations."
+        title="Packages to make"
+        highlight="the next step clearer"
+        description="Suggested starting prices for common website and software scopes. We confirm requirements and deliverables before sending a written quote."
         crumbs={[{ label: 'Pricing' }]}
       />
 
       <section className="pb-12">
         <div className="container">
-          <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {websitePackages.map(({ name, price, detail, description, icon: Icon, features, featured }) => (
+          <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {businessPackages.map(({ name, price, detail, description, icon: Icon, features, featured, slug }) => (
               <Reveal key={name}>
                 <article
                   className={`surface relative flex h-full flex-col p-6 md:p-7 ${
@@ -97,7 +115,7 @@ export default function Pricing() {
                       </li>
                     ))}
                   </ul>
-                  <Link to="/contact" className="btn-primary mt-7 w-full">
+                  <Link to={`/contact?package=${slug}`} className="btn-primary mt-7 w-full">
                     Discuss this scope <ArrowRight size={15} />
                   </Link>
                 </article>
@@ -124,6 +142,27 @@ export default function Pricing() {
             </div>
           </Reveal>
 
+          <Reveal>
+            <div className="surface mt-6 grid gap-5 p-6 md:grid-cols-12 md:items-center md:p-8">
+              <div className="md:col-span-8">
+                <p className="text-sm font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
+                  Monthly maintenance &amp; cloud support
+                </p>
+                <h2 className="mt-2 text-2xl font-extrabold">Suggested plans: ₹5,000–₹30,000/month</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
+                  Bug fixes, application updates, deployment help, performance work and monitoring
+                  can be combined to fit your product. Monthly hours, response times, backup
+                  responsibilities and included work are agreed in the plan before it starts.
+                </p>
+              </div>
+              <div className="md:col-span-4 md:justify-self-end">
+                <Link to="/contact?service=maintenance-plan" className="btn-primary">
+                  Discuss a maintenance plan <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
           <div className="mt-6 grid gap-5 lg:grid-cols-2">
             <Reveal>
               <div className="surface h-full p-6">
@@ -145,9 +184,10 @@ export default function Pricing() {
               <div className="surface h-full p-6">
                 <h2 className="text-lg font-bold">What the starting prices cover</h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                  Starting prices assume the page limits shown and an agreed feature list. Domain
-                  registration, hosting, copywriting, paid tools and external service fees are
-                  separate unless included in your written quote.
+                  Package prices are suggested starting points, not verified market averages.
+                  The exact scope, support period and deliverables are confirmed in writing.
+                  Domain registration, hosting, paid tools and external service fees are separate
+                  unless included in your quote.
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
                   Based in {site.location}. Work can be discussed remotely with businesses anywhere.
@@ -156,44 +196,6 @@ export default function Pricing() {
             </Reveal>
           </div>
 
-          <Reveal>
-            <aside className="mt-8 rounded-2xl border border-ink-200 bg-ink-50 p-5 text-xs leading-relaxed text-ink-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300">
-              <p className="font-bold text-ink-800 dark:text-white">Local price references</p>
-              <p className="mt-2">
-                Public listings reviewed include a Chhatrapati Sambhajinagar business-site offer
-                at ₹8,000 for up to five pages, Nagpur packages from ₹4,999 to ₹19,999, and a
-                budget custom-site offer from ₹999 to ₹4,999 with hosting and domain supplied by
-                the client. These are comparison points, not like-for-like quotes; inclusions,
-                support and third-party costs differ.
-              </p>
-              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                <a
-                  href="https://www.indiamart.com/proddetail/business-website-design-2860204855233.html"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-underline font-semibold text-brand-600 dark:text-brand-300"
-                >
-                  Chhatrapati Sambhajinagar listing
-                </a>
-                <a
-                  href="https://nagpurwebdesign.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-underline font-semibold text-brand-600 dark:text-brand-300"
-                >
-                  Nagpur package prices
-                </a>
-                <a
-                  href="https://websiteunder999.com/website-design-nagpur"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-underline font-semibold text-brand-600 dark:text-brand-300"
-                >
-                  Budget custom-site listing
-                </a>
-              </p>
-            </aside>
-          </Reveal>
         </div>
       </section>
 

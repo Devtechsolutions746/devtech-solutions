@@ -8,5 +8,7 @@ dist-ssr
 !.env.example
 .dev.vars
 .wrangler
+.neon
 .DS_Store
 npm-debug.log*
+.neon

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, LayoutGrid, Rows3, SearchX } from 'lucide-react';
+import { ArrowUpRight, SearchX } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import ProjectCard from '../components/ProjectCard';
+import HorizontalSlider from '../components/HorizontalSlider';
 import Reveal from '../components/Reveal';
 import { CtaBand } from '../sections/Closing';
 import { categories, projects } from '../data/projects';
@@ -11,7 +12,6 @@ import { categories, projects } from '../data/projects';
 export default function Work() {
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
-  const [dense, setDense] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -32,17 +32,17 @@ export default function Work() {
       />
 
       <PageHeader
-        eyebrow="Selected projects"
-        title="Work we can"
-        highlight="talk about"
-        description="Selected live products and project work, with links to explore each site."
+        eyebrow="Live demos & case studies"
+        title="Explore the work,"
+        highlight="then see it live"
+        description="Browse project-specific case studies, screenshots and live website links. This is the home for DevTech demos and portfolio work."
         crumbs={[{ label: 'Work' }]}
       />
 
       <section className="pb-6">
         <div className="container">
           <Reveal>
-            <div className="surface flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
+            <div className="surface flex min-w-0 flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
               <div className="no-scrollbar flex gap-2 overflow-x-auto">
                 {categories.map((cat) => (
                   <button
@@ -67,22 +67,14 @@ export default function Work() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 items-center gap-2">
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search projects or tech..."
                   aria-label="Search projects"
-                  className="field py-2 text-[13px] md:w-60"
+                  className="field min-w-0 flex-1 py-2 text-[13px] md:flex-none md:w-60"
                 />
-                <button
-                  type="button"
-                  onClick={() => setDense((d) => !d)}
-                  aria-label={dense ? 'Comfortable layout' : 'Compact layout'}
-                  className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink-200 text-ink-500 transition hover:border-brand-400 hover:text-brand-600 lg:inline-flex dark:border-white/10 dark:text-ink-400 dark:hover:text-white"
-                >
-                  {dense ? <Rows3 size={16} /> : <LayoutGrid size={16} />}
-                </button>
               </div>
             </div>
           </Reveal>
@@ -111,34 +103,28 @@ export default function Work() {
               </button>
             </div>
           ) : (
-            <motion.div
-              layout
-              className={`mt-8 grid gap-6 ${
-                dense ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'
-              }`}
-            >
-              {filtered.map((project, i) => (
-                <motion.div
-                  key={project.slug}
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.3) }}
-                >
-                  <ProjectCard project={project} />
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-ghost mt-3 w-full"
-                    >
-                      Visit live website <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                </motion.div>
-              ))}
-            </motion.div>
+            <div className="mt-8">
+              <HorizontalSlider label="Project case studies">
+                {filtered.map((project) => (
+                  <div
+                    key={project.slug}
+                    className="flex h-[660px] w-[min(84vw,360px)] flex-none snap-start flex-col sm:h-[680px] sm:w-[360px]"
+                  >
+                    <ProjectCard project={project} />
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-ghost mt-3 w-full"
+                      >
+                        Visit live website <ArrowUpRight size={15} />
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </HorizontalSlider>
+            </div>
           )}
         </div>
       </section>

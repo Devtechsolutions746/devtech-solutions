@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Check, Mail, MapPin, MessageCircle, Phone, Send,
 } from 'lucide-react';
@@ -7,7 +7,7 @@ import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import Accordion from '../components/Accordion';
-import { services } from '../data/services';
+import { services, specialistServices } from '../data/services';
 import { site } from '../data/site';
 import { faqs } from '../data/faqs';
 import { useToast } from '../context/ToastContext';
@@ -16,6 +16,9 @@ import { useCreateEnquiryMutation } from '../store/api';
 
 const BUDGETS = ['Under ₹8,000', '₹8,000 - ₹20,000', '₹20,000 - ₹50,000', '₹50,000 - ₹1L', '₹1L+', 'Not sure yet'];
 const TIMELINES = ['ASAP', '1 - 3 months', '3 - 6 months', '6+ months', 'Exploring'];
+const contactSpecialties = specialistServices.filter(
+  (specialty) => !services.some((service) => service.title === specialty.title),
+);
 
 const EMPTY = {
   name: '', email: '', phone: '', company: '',
@@ -23,11 +26,46 @@ const EMPTY = {
 };
 
 export default function Contact() {
+  const [searchParams] = useSearchParams();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [createEnquiry, { isLoading: sending }] = useCreateEnquiryMutation();
   const [sent, setSent] = useState(false);
   const toast = useToast();
+
+  useEffect(() => {
+    const serviceParam = searchParams.get('service');
+    const packageLabels = {
+      'business-starter': 'Business Starter',
+      'business-growth': 'Business Growth',
+      'business-automation': 'Business Automation',
+      'enterprise-transformation': 'Enterprise Digital Transformation',
+    };
+    const packageLabel = packageLabels[searchParams.get('package')];
+    const service =
+      serviceParam === 'free-consultation'
+        ? 'Free 30-minute consultation'
+        : serviceParam === 'maintenance-plan'
+          ? 'Monthly maintenance plan'
+          : serviceParam === 'referral-partner'
+            ? 'Referral Partner Program'
+            : '';
+    const specialty = specialistServices.find(
+      (item) => item.slug === searchParams.get('specialty'),
+    );
+
+    if (service || packageLabel || specialty) {
+      setForm((current) => ({
+        ...current,
+        service: current.service || service || specialty?.title || (packageLabel ? 'Package enquiry' : ''),
+        message:
+          current.message ||
+          (packageLabel || specialty
+            ? `I'm interested in ${specialty?.title || packageLabel}. Please contact me to discuss the scope.`
+            : current.message),
+      }));
+    }
+  }, [searchParams]);
 
   const set = (key) => (e) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -155,6 +193,13 @@ export default function Contact() {
                       {services.map((s) => (
                         <option key={s.slug} value={s.title}>{s.title}</option>
                       ))}
+                      {contactSpecialties.map((s) => (
+                        <option key={s.slug} value={s.title}>{s.title}</option>
+                      ))}
+                      <option value="Free 30-minute consultation">Free 30-minute consultation</option>
+                      <option value="Monthly maintenance plan">Monthly maintenance plan</option>
+                      <option value="Package enquiry">Package enquiry</option>
+                      <option value="Referral Partner Program">Referral Partner Program</option>
                       <option value="Not sure yet">Not sure yet - help me decide</option>
                     </select>
                     {errors.service && <p className="mt-1.5 text-xs text-accent-rose">{errors.service}</p>}

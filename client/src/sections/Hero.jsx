@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, MapPin, Sparkles } from 'lucide-react';
 
 const capabilities = [
-  'Healthcare and business web applications',
-  'API and database integrations',
-  'Workflow automation and cloud deployment',
-  'Maintenance and performance support',
+  'Custom ERP, CRM and business applications',
+  'AI automation and connected workflows',
+  'Web products from discovery through launch',
+  'Cloud deployment and ongoing support',
 ];
 
 export default function Hero() {
@@ -24,7 +24,7 @@ export default function Hero() {
             className="eyebrow"
           >
             <Sparkles size={12} aria-hidden="true" />
-            Healthcare software · Chhatrapati Sambhajinagar
+            DEVTECH SOLUTIONS · CHHATRAPATI SAMBHAJINAGAR
           </motion.span>
 
           <motion.h1
@@ -33,8 +33,8 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.05 }}
             className="mt-6 max-w-3xl text-balance text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.06] tracking-[-0.045em]"
           >
-            Custom software for healthcare teams —
-            <span className="gradient-text"> designed, shipped and supported.</span>
+            Build. Automate.
+            <span className="gradient-text"> Scale.</span>
           </motion.h1>
 
           <motion.p
@@ -43,8 +43,9 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.14 }}
             className="mt-6 max-w-2xl text-base leading-7 text-ink-600 md:text-lg md:leading-8 dark:text-ink-300"
           >
-            Healthcare and business web applications, API integrations and workflow automation —
-            with project scope and deliverables agreed before development starts.
+            Digital transformation and software solutions for businesses ready to work smarter.
+            From ERP and CRM to AI automation and cloud applications, we help teams move from
+            business challenges to a practical next step.
           </motion.p>
 
           <motion.div
@@ -53,11 +54,11 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.22 }}
             className="mt-8 flex flex-col gap-3 min-[440px]:flex-row"
           >
-            <Link to="/contact" className="btn-primary">
-              Discuss your project <ArrowRight size={16} aria-hidden="true" />
+            <Link to="/contact?service=free-consultation" className="btn-primary">
+              Book a free consultation <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link to="/work" className="btn-ghost">
-              See the work
+            <Link to="/services" className="btn-ghost">
+              Explore services
             </Link>
           </motion.div>
 

@@ -6,15 +6,15 @@ import { insights } from '../src/data/insights.js';
 const pages = [
   {
     path: '/',
-    title: 'Healthcare Software and Digital Products',
+    title: 'Digital Transformation & Software Solutions',
     description:
-      'Healthcare software, web applications and AI automation from DevTech Solutions in Chhatrapati Sambhajinagar, Maharashtra, backed by 4+ years of software development experience.',
+      'Build. Automate. Scale. DevTech Solutions helps businesses grow through intelligent software, AI automation, digital transformation and scalable cloud solutions in Chhatrapati Sambhajinagar, Maharashtra.',
   },
   {
     path: '/services',
     title: 'Services',
     description:
-      'Healthcare software and web development, AI automation, cloud deployment, UI/UX design, maintenance and performance optimization.',
+      'Digital transformation and software solutions: custom ERP/CRM, AI automation, Excel conversion, SaaS MVPs, modernization, cloud deployment and support.',
   },
   {
     path: '/services/custom-software',
@@ -23,7 +23,7 @@ const pages = [
   },
   {
     path: '/services/ai-machine-learning',
-    title: 'AI & Workflow Automation',
+    title: 'WhatsApp & AI Automation',
     description: 'AI integrations and workflow automation scoped around practical business needs.',
   },
   {
@@ -38,7 +38,7 @@ const pages = [
   },
   {
     path: '/services/maintenance-support',
-    title: 'Maintenance & Performance',
+    title: 'Software Maintenance & Rescue',
     description: 'Maintenance, production bug fixes and performance optimization for live applications.',
   },
   {
@@ -87,7 +87,7 @@ const pages = [
     path: '/pricing',
     title: 'Pricing',
     description:
-      'Website projects start at ₹5,999 in Chhatrapati Sambhajinagar. Packages are scoped around pages, features and integrations.',
+      'Suggested business software package starting prices and monthly maintenance options from DevTech Solutions in Chhatrapati Sambhajinagar.',
   },
   {
     path: '/contact',

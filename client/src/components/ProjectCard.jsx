@@ -5,14 +5,14 @@ export default function ProjectCard({ project, featured = false }) {
   return (
     <Link
       to={`/work/${project.slug}`}
-      className={`surface card-hover group relative flex flex-col overflow-hidden ${
+      className={`surface card-hover group relative flex h-full min-h-0 flex-col overflow-hidden ${
         featured ? 'lg:flex-row' : ''
       }`}
     >
       {project.image ? (
         <div
-          className={`relative overflow-hidden bg-gradient-to-br ${project.cover} ${
-            featured ? 'aspect-[16/10] lg:aspect-[4/3] lg:w-[46%]' : 'aspect-[16/10]'
+          className={`relative aspect-[16/10] shrink-0 overflow-hidden bg-gradient-to-br ${project.cover} ${
+            featured ? 'lg:w-[46%]' : ''
           }`}
         >
           <img
@@ -41,26 +41,26 @@ export default function ProjectCard({ project, featured = false }) {
         </div>
       ) : (
         project.screenshotUnavailable && (
-          <p className="border-b border-ink-200 bg-ink-50 px-6 py-3 text-xs leading-relaxed text-ink-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300">
-            {project.screenshotUnavailable}
-          </p>
+          <div className="flex aspect-[16/10] shrink-0 items-center justify-center border-b border-ink-200 bg-ink-50 px-6 text-center text-xs leading-relaxed text-ink-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300">
+            <p className="max-w-xs">{project.screenshotUnavailable}</p>
+          </div>
         )
       )}
 
       {/* Body */}
-      <div className={`flex flex-1 flex-col p-6 ${featured ? 'lg:p-8' : ''}`}>
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
+      <div className={`flex min-h-0 flex-1 flex-col p-5 sm:p-6 ${featured ? 'lg:p-8' : ''}`}>
+        <p className="line-clamp-1 text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
           {project.client}
         </p>
         <h3
-          className={`mt-2 font-bold transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-300 ${
+          className={`mt-2 line-clamp-2 font-bold transition-colors group-hover:text-brand-600 dark:group-hover:text-brand-300 ${
             featured ? 'text-2xl' : 'text-lg'
           }`}
         >
           {project.title}
         </h3>
-        <p className="mt-1 text-sm font-medium text-ink-400">{project.tagline}</p>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
+        <p className="mt-1 line-clamp-1 text-sm font-medium text-ink-400">{project.tagline}</p>
+        <p className="mt-3 min-h-[4.5rem] flex-1 line-clamp-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
           {project.summary}
         </p>
 
@@ -76,7 +76,7 @@ export default function ProjectCard({ project, featured = false }) {
         )}
 
         <div className="mt-5 flex items-center justify-between border-t border-ink-200 pt-4 dark:border-white/10">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex min-h-7 flex-wrap gap-1.5">
             {project.stack.slice(0, featured ? 5 : 3).map((tech) => (
               <span key={tech} className="chip">
                 {tech}

@@ -5,6 +5,8 @@ import PageHeader from '../components/PageHeader';
 import ServiceCard from '../components/ServiceCard';
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal';
 import ServiceCodePreview from '../components/ServiceCodePreview';
+import SpecialtyServicesSection from '../sections/SpecialtyServicesSection';
+import ReferralProgramSection from '../sections/ReferralProgramSection';
 import ProcessSection from '../sections/ProcessSection';
 import { CtaBand, FaqSection } from '../sections/Closing';
 import { services } from '../data/services';
@@ -14,22 +16,22 @@ export default function Services() {
     <>
       <Seo
         title="Services"
-        description="Healthcare software and web development, AI automation, cloud deployment, UI/UX design, maintenance and performance optimization."
+        description="Digital transformation and software solutions: custom ERP/CRM, AI automation, Excel conversion, SaaS MVPs, modernization, cloud deployment and support."
       />
 
       <PageHeader
-        eyebrow="Services"
-        title="Healthcare-focused software,"
-        highlight="built around your needs"
-        description="Discuss requirements, deliverables and pricing directly with an experienced software developer."
+        eyebrow="Digital transformation · Chhatrapati Sambhajinagar"
+        title="Software solutions for"
+        highlight="business-critical work"
+        description="Build, automate and scale with custom software, ERP and CRM, AI workflows, cloud services and technical consulting. Start with a free business consultation."
         crumbs={[{ label: 'Services' }]}
       >
         <div className="flex flex-wrap gap-3">
-          <Link to="/contact" className="btn-primary">
-            Discuss your project <ArrowRight size={16} />
+          <Link to="/contact?service=free-consultation" className="btn-primary">
+            Request a free consultation <ArrowRight size={16} />
           </Link>
-          <Link to="/contact" className="btn-ghost">
-            Request a scoped quote
+          <Link to="/pricing" className="btn-ghost">
+            View packages
           </Link>
         </div>
       </PageHeader>
@@ -48,6 +50,8 @@ export default function Services() {
         </div>
       </section>
 
+      <SpecialtyServicesSection />
+      <ReferralProgramSection />
       <ProcessSection />
       <FaqSection />
       <CtaBand />

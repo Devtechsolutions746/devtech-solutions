@@ -4,7 +4,7 @@ import SectionHeading from '../components/SectionHeading';
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal';
 import Icon from '../components/Icon';
 import { techStack } from '../data/services';
-import { industries, values } from '../data/site';
+import { values } from '../data/site';
 
 export function WhyUs() {
   return (
@@ -52,7 +52,7 @@ export default function TechStackSection() {
           eyebrow="Tools & focus"
           title="Relevant technology,"
           highlight="scoped to the work"
-          description="Examples of tools used in the live site and selected projects, alongside the areas DevTech focuses on."
+          description="A practical technology stack selected to fit each product's requirements and hosting needs."
         />
 
         <Reveal className="mt-10">
@@ -98,18 +98,6 @@ export default function TechStackSection() {
           ))}
         </motion.div>
 
-        <Reveal className="mt-16">
-          <p className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-ink-400">
-            Industries we know well
-          </p>
-          <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2.5">
-            {industries.map((industry) => (
-              <span key={industry} className="chip px-4 py-2 text-[13px]">
-                {industry}
-              </span>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

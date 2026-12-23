@@ -3,6 +3,15 @@ const PHONE_PATTERN = /^[+\d][\d\s()-]{6,19}$/;
 const BODY_LIMIT = 20 * 1024;
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT = 30;
+const CHAT_RATE_LIMIT = 8;
+const CHAT_MAX_MESSAGES = 10;
+const CHAT_MAX_MESSAGE_LENGTH = 1200;
+const CHAT_MODEL = 'meta-llama-3-1-8b-instruct';
+const CHAT_SYSTEM_PROMPT = `You are the website assistant for DevTech Solutions, a digital transformation and software solutions company in Chhatrapati Sambhajinagar, Maharashtra, India.
+Help visitors understand services, suggested price ranges, the development process, and how to contact the team. Be concise, friendly, and honest.
+Core services include custom software, ERP and CRM, SaaS/MVP development, WhatsApp and AI automation, cloud/DevOps, software modernization, technical consulting, white-label development, and maintenance/rescue.
+Suggested price examples: business starter ₹14,999; business growth ₹39,999; business automation ₹79,999+; enterprise transformation ₹2,00,000+; Excel-to-software ₹15,000–₹75,000; startup MVP ₹75,000–₹4,00,000; digital transformation consulting ₹5,000–₹25,000; WhatsApp automation ₹10,000–₹50,000 plus messaging charges; AI voice assistants ₹25,000–₹1,50,000 plus usage charges. Treat every range as a suggested starting estimate, not a fixed quote or verified market average. Final scope and third-party fees are confirmed in writing.
+Do not invent client results, testimonials, guarantees, bookings, or features. Do not provide medical, legal, financial, or security advice. Do not ask for sensitive personal, medical, or financial information. If asked for a quote or consultation, direct the visitor to https://devtechsolution.co.in/contact.`;
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -115,9 +124,10 @@ function escapeHtml(value) {
   }[char]));
 }
 
-async function applyRateLimit(request, db) {
+async function applyRateLimit(request, db, { scope = '', limit = RATE_LIMIT } = {}) {
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+  const clientKey = scope ? `${scope}:${ip}` : ip;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clientKey));
   const clientHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
   const windowStart = Math.floor(Date.now() / RATE_WINDOW_MS) * RATE_WINDOW_MS;
   const row = await db.prepare(`
@@ -131,7 +141,102 @@ async function applyRateLimit(request, db) {
       window_start = excluded.window_start
     RETURNING request_count
   `).bind(clientHash, windowStart).first();
-  return row.request_count <= RATE_LIMIT;
+  return row.request_count <= limit;
+}
+
+function cleanChatMessages(source) {
+  if (!Array.isArray(source.messages) || source.messages.length === 0 || source.messages.length > CHAT_MAX_MESSAGES) {
+    throw new TypeError('messages are invalid');
+  }
+
+  const messages = source.messages.map((message) => {
+    if (!isRecord(message) || !['user', 'assistant'].includes(message.role)) {
+      throw new TypeError('messages are invalid');
+    }
+    const content = stringField(message, 'content', CHAT_MAX_MESSAGE_LENGTH, { required: true, min: 1 });
+    return { role: message.role, content };
+  });
+  if (messages[messages.length - 1].role !== 'user') {
+    throw new TypeError('messages are invalid');
+  }
+  return messages;
+}
+
+async function handleChat(request, env) {
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!isAllowedOrigin(request, env)) return json({ error: 'Forbidden' }, 403);
+  if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+    return json({ error: 'Content-Type must be application/json' }, 415);
+  }
+  if (!env.NEON_AI_GATEWAY_BASE_URL || !env.NEON_AI_GATEWAY_TOKEN) {
+    return json({ error: 'The AI assistant is not configured yet. Please contact DevTech directly.' }, 503);
+  }
+
+  const parsed = await readJson(request);
+  if (parsed.error) return json({ error: parsed.error }, parsed.status);
+
+  let messages;
+  try {
+    messages = cleanChatMessages(parsed.body);
+  } catch (error) {
+    if (error instanceof TypeError) return json({ error: 'Invalid chat messages' }, 400);
+    throw error;
+  }
+
+  try {
+    if (!(await applyRateLimit(request, env.DB, { scope: 'chat', limit: CHAT_RATE_LIMIT }))) {
+      return json({ error: 'You have reached the chat limit. Please try again later or contact us.' }, 429);
+    }
+
+    const gatewayBaseUrl = new URL(env.NEON_AI_GATEWAY_BASE_URL);
+    if (gatewayBaseUrl.protocol !== 'https:') {
+      console.error('Neon AI Gateway URL must use HTTPS.');
+      return json({ error: 'The AI assistant is temporarily unavailable. Please contact us instead.' }, 503);
+    }
+
+    const gatewayResponse = await fetch(new URL('/v1/chat/completions', gatewayBaseUrl), {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${env.NEON_AI_GATEWAY_TOKEN}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: CHAT_MODEL,
+        messages: [{ role: 'system', content: CHAT_SYSTEM_PROMPT }, ...messages],
+        max_tokens: 400,
+        temperature: 0.4,
+      }),
+      signal: AbortSignal.timeout(25_000),
+    });
+
+    if (!gatewayResponse.ok) {
+      console.error(`Neon AI Gateway returned HTTP ${gatewayResponse.status}.`);
+      if (gatewayResponse.status === 403) {
+        return json({
+          error: 'The AI assistant is waiting for Neon AI Gateway credits. Please use the contact page in the meantime.',
+        }, 503);
+      }
+      return json({ error: 'The AI assistant is temporarily unavailable. Please try again later.' }, 502);
+    }
+
+    let gatewayResult;
+    try {
+      gatewayResult = await gatewayResponse.json();
+    } catch (error) {
+      console.error('Neon AI Gateway returned invalid JSON:', error);
+      return json({ error: 'The AI assistant returned an unreadable response. Please try again.' }, 502);
+    }
+
+    const reply = gatewayResult.choices?.[0]?.message?.content;
+    if (typeof reply !== 'string' || !reply.trim()) {
+      console.error('Neon AI Gateway response did not contain a text reply.');
+      return json({ error: 'The AI assistant could not answer that. Please try again.' }, 502);
+    }
+    return json({ reply: reply.trim().slice(0, 5000) });
+  } catch (error) {
+    console.error('AI chat request failed:', error);
+    return json({ error: 'The AI assistant is temporarily unavailable. Please try again later.' }, 503);
+  }
 }
 
 function buildMessages(kind, payload, env) {
@@ -186,7 +291,7 @@ async function readJson(request) {
 
 function isAllowedOrigin(request, env) {
   const origin = request.headers.get('origin');
-  if (!origin) return true;
+  if (!origin || origin === new URL(request.url).origin) return true;
   const allowed = String(env.ALLOWED_ORIGINS || '')
     .split(',')
     .map((value) => value.trim())
@@ -196,6 +301,8 @@ function isAllowedOrigin(request, env) {
 
 async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
+  if (url.pathname === '/api/chat') return handleChat(request, env);
+
   if (url.pathname === '/api/health' && request.method === 'GET') {
     try {
       await env.DB.prepare('SELECT 1').first();

@@ -48,17 +48,17 @@ export function CtaBand() {
                 Let&apos;s build something
               </span>
               <h2 className="mt-6 text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">
-                Let&apos;s discuss your{' '}
-                <span className="gradient-text">next project</span>
+                Start with a{' '}
+                <span className="gradient-text">free consultation</span>
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink-300">
-                Share what you are building or where you need help. We can discuss requirements,
-                scope and pricing before work begins.
+                Talk through your goals, review possible approaches and decide what to do next.
+                There&apos;s no obligation to start a project.
               </p>
 
               <div className="mt-9 flex flex-col justify-center gap-3 min-[440px]:flex-row">
-                <Link to="/contact" className="btn-primary">
-                  Discuss your project <ArrowRight size={16} />
+                <Link to="/contact?service=free-consultation" className="btn-primary">
+                  Book a free consultation <ArrowRight size={16} />
                 </Link>
                 <a
                   href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(

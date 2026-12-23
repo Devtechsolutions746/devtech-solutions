@@ -1,8 +1,8 @@
 export const site = {
   name: 'DevTech Solutions',
-  tagline: 'Healthcare Software and Digital Products',
+  tagline: 'Digital Transformation & Software Solutions',
   description:
-    'Healthcare software, web applications and AI automation from DevTech Solutions in Chhatrapati Sambhajinagar, Maharashtra, backed by 4+ years of software development experience.',
+    'Build. Automate. Scale. DevTech Solutions helps businesses grow through intelligent software, AI automation, digital transformation and scalable cloud solutions in Chhatrapati Sambhajinagar, Maharashtra.',
   email: 'devtechsolutions746@gmail.com',
   phone: '+91 98904 68430',
   whatsapp: '919890468430',
@@ -28,7 +28,31 @@ export const companyStats = [
 ];
 
 export const industries = [
-  'Healthcare & HealthTech',
+  {
+    name: 'Hospitals & clinics',
+    icon: 'HeartPulse',
+    description: 'Explore appointment, patient, billing and pharmacy workflows in one connected system.',
+  },
+  {
+    name: 'Distributors & wholesalers',
+    icon: 'Boxes',
+    description: 'Plan inventory, orders, invoicing and sales tracking around your operations.',
+  },
+  {
+    name: 'Real estate',
+    icon: 'Building2',
+    description: 'Coordinate property enquiries, lead follow-ups, sales activity and site visits.',
+  },
+  {
+    name: 'Manufacturing',
+    icon: 'Factory',
+    description: 'Connect production, inventory, employee and vendor information.',
+  },
+  {
+    name: 'Startups',
+    icon: 'Rocket',
+    description: 'Validate a product idea, scope an MVP and plan a path to launch.',
+  },
 ];
 
 export const process = [
@@ -60,9 +84,9 @@ export const process = [
 
 export const values = [
   {
-    title: 'Healthcare focus',
-    body: 'Healthcare is the primary focus, alongside web and software development for other business needs.',
-    icon: 'HeartPulse',
+    title: 'Business-first solutions',
+    body: 'Digital transformation and software shaped around the workflows teams need to improve.',
+    icon: 'Target',
   },
   {
     title: 'Scope before build',

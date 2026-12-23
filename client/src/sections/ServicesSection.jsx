@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CircleDollarSign } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
 import Reveal, { RevealGroup, RevealItem } from '../components/Reveal';
@@ -24,9 +24,12 @@ export default function ServicesSection() {
           ))}
         </RevealGroup>
 
-        <Reveal className="mt-12 text-center">
+        <Reveal className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link to="/services" className="btn-ghost">
             Explore all services <ArrowRight size={15} />
+          </Link>
+          <Link to="/pricing" className="btn-ghost">
+            Packages and pricing <CircleDollarSign size={15} />
           </Link>
         </Reveal>
       </div>

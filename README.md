@@ -268,6 +268,15 @@ The Cloudflare deployment uses the Worker in `cloudflare/worker.js`, static asse
 
 `wrangler.jsonc` attaches the Worker to `devtechsolution.co.in` and `www.devtechsolution.co.in`. The API uses the same-origin `/api` routes. Cloudflare Email Sending plan restrictions may limit delivery to unverified recipient addresses until the domain and account are fully enabled for sending.
 
+### AI assistant (Neon AI Gateway)
+
+The site chatbot sends messages to `POST /api/chat`; the Cloudflare Worker validates and rate-limits requests before calling the branch-scoped Neon AI Gateway. Gateway credentials must only be configured as local `.dev.vars` values or Cloudflare Worker secrets, never in browser code or committed files.
+
+- For local development, link the dedicated DevTech Neon project and run `neon env pull --service ai-gateway --file .dev.vars`. `.dev.vars` is ignored by Git.
+- For production, configure `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN` as Worker secrets, then deploy the Worker.
+- The Neon account needs prepaid AI Gateway credits and an enabled model before chat requests can generate answers. Without access or credits, the assistant reports that it is unavailable and directs visitors to the contact page.
+- Model usage can incur charges. Chat requests are limited per IP; do not collect sensitive personal, medical or financial information through the assistant.
+
 ### Vercel (legacy Node/MongoDB API)
 
 - The root `api/[...path].js` exposes the Express API as Vercel functions alongside the frontend.
