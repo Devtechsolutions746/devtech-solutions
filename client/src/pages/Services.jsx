@@ -25,6 +25,7 @@ export default function Services() {
         highlight="business-critical work"
         description="Build, automate and scale with custom software, ERP and CRM, AI workflows, cloud services and technical consulting. Start with a free business consultation."
         crumbs={[{ label: 'Services' }]}
+        aside={<ServiceCodePreview />}
       >
         <div className="flex flex-wrap gap-3">
           <Link to="/contact?service=free-consultation" className="btn-primary">
@@ -35,8 +36,6 @@ export default function Services() {
           </Link>
         </div>
       </PageHeader>
-
-      <ServiceCodePreview />
 
       <section className="pb-6">
         <div className="container">

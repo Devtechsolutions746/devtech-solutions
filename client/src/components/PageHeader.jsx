@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import Reveal from './Reveal';
 
-export default function PageHeader({ eyebrow, title, highlight, description, crumbs = [], children }) {
+export default function PageHeader({ eyebrow, title, highlight, description, crumbs = [], children, aside }) {
   return (
     <section className="relative overflow-hidden pb-14 pt-32 md:pb-20 md:pt-40">
       <div className="pointer-events-none absolute inset-0 bg-grid bg-grid opacity-[0.55] [mask-image:radial-gradient(ellipse_at_top,#000,transparent_72%)]" />
@@ -33,35 +33,39 @@ export default function PageHeader({ eyebrow, title, highlight, description, cru
           </Reveal>
         )}
 
-        <div className="max-w-3xl">
-          {eyebrow && (
-            <Reveal direction="none">
-              <span className="eyebrow">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-gradient" />
-                {eyebrow}
-              </span>
-            </Reveal>
-          )}
+        <div className={aside ? 'grid items-center gap-10 lg:grid-cols-12 lg:gap-8' : ''}>
+          <div className={aside ? 'lg:col-span-6' : 'max-w-3xl'}>
+            {eyebrow && (
+              <Reveal direction="none">
+                <span className="eyebrow">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-gradient" />
+                  {eyebrow}
+                </span>
+              </Reveal>
+            )}
 
-          <Reveal delay={0.05}>
-            <h1 className="mt-5 text-display font-extrabold tracking-tight">
-              {title} {highlight && <span className="gradient-text">{highlight}</span>}
-            </h1>
-          </Reveal>
-
-          {description && (
-            <Reveal delay={0.1}>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-500 md:text-lg dark:text-ink-400">
-                {description}
-              </p>
+            <Reveal delay={0.05}>
+              <h1 className="mt-5 text-display font-extrabold tracking-tight">
+                {title} {highlight && <span className="gradient-text">{highlight}</span>}
+              </h1>
             </Reveal>
-          )}
 
-          {children && (
-            <Reveal delay={0.15}>
-              <div className="mt-8">{children}</div>
-            </Reveal>
-          )}
+            {description && (
+              <Reveal delay={0.1}>
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-500 md:text-lg dark:text-ink-400">
+                  {description}
+                </p>
+              </Reveal>
+            )}
+
+            {children && (
+              <Reveal delay={0.15}>
+                <div className="mt-8">{children}</div>
+              </Reveal>
+            )}
+          </div>
+
+          {aside && <div className="lg:col-span-6">{aside}</div>}
         </div>
       </div>
     </section>

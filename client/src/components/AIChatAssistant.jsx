@@ -66,7 +66,9 @@ export default function AIChatAssistant() {
     } catch (requestError) {
       setError(
         requestError instanceof Error
-          ? requestError.message
+          ? requestError.name === 'TypeError'
+            ? 'We could not connect to the assistant. Please check your connection and try again.'
+            : requestError.message
           : 'We could not reach the assistant. Please contact us instead.',
       );
     } finally {
@@ -85,7 +87,7 @@ export default function AIChatAssistant() {
         <section
           role="dialog"
           aria-label="DevTech AI assistant"
-          className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] right-4 z-[80] flex max-h-[calc(100dvh-9rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-lift dark:border-white/10 dark:bg-ink-900 md:bottom-24 md:right-4 md:max-h-[calc(100dvh-8rem)]"
+          className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-2 right-2 z-[80] flex max-h-[calc(100dvh-9rem)] w-auto flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-lift dark:border-white/10 dark:bg-ink-900 sm:left-auto sm:right-4 sm:w-[calc(100vw-2rem)] sm:max-w-sm md:bottom-24 md:max-h-[calc(100dvh-8rem)]"
         >
           <header className="flex items-center justify-between gap-3 border-b border-ink-200 px-4 py-3 dark:border-white/10">
             <div className="flex min-w-0 items-center gap-3">

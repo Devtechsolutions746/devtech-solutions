@@ -4,7 +4,6 @@ import { ArrowUpRight, SearchX } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import ProjectCard from '../components/ProjectCard';
-import HorizontalSlider from '../components/HorizontalSlider';
 import Reveal from '../components/Reveal';
 import { CtaBand } from '../sections/Closing';
 import { categories, projects } from '../data/projects';
@@ -103,27 +102,22 @@ export default function Work() {
               </button>
             </div>
           ) : (
-            <div className="mt-8">
-              <HorizontalSlider label="Project case studies">
-                {filtered.map((project) => (
-                  <div
-                    key={project.slug}
-                    className="flex h-[660px] w-[min(84vw,360px)] flex-none snap-start flex-col sm:h-[680px] sm:w-[360px]"
-                  >
-                    <ProjectCard project={project} />
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-ghost mt-3 w-full"
-                      >
-                        Visit live website <ArrowUpRight size={15} />
-                      </a>
-                    )}
-                  </div>
-                ))}
-              </HorizontalSlider>
+            <div className="mt-8 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+              {filtered.map((project) => (
+                <div key={project.slug} className="flex min-w-0 flex-col">
+                  <ProjectCard project={project} />
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost mt-3 w-full"
+                    >
+                      Visit live website <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                </div>
+              ))}
             </div>
           )}
         </div>
