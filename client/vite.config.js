@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: { '@': path.resolve(process.cwd(), 'src') },
+    dedupe: ['react', 'react-dom', 'react-router-dom'],
   },
   server: {
     port: 5173,

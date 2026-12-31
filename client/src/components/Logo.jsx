@@ -2,15 +2,6 @@ import { Link } from 'react-router-dom';
 import { site } from '../data/site';
 import { useTheme } from '../context/ThemeContext';
 
-/**
- * Official DevTech Solutions mark. The source artwork ships on a black canvas with a white
- * wordmark, so two pre-processed transparent variants are used: dark lettering on light
- * backgrounds, white lettering on dark ones.
- *
- * variant="full"   - the complete stacked artwork (use at 72px or taller so the wordmark reads)
- * variant="lockup" - the isolated "D" mark beside typeset wording (compact, for the header)
- * variant="mark"   - the isolated "D" mark on its own
- */
 export default function Logo({ variant = 'full', className = '', height = 46 }) {
   const { isDark } = useTheme();
 
