@@ -21,7 +21,7 @@ export default function Footer() {
 
       <div className="container relative">
         <div className="mb-16 overflow-hidden rounded-3xl bg-brand-gradient p-[1.5px] shadow-lift">
-          <div className="flex flex-col items-center gap-6 rounded-[calc(1.5rem-1px)] bg-white px-7 py-9 text-center md:flex-row md:justify-between md:text-left dark:bg-ink-900">
+          <div className="flex flex-col items-center gap-6 rounded-[calc(1.5rem-1px)] bg-white/80 px-7 py-9 text-center backdrop-blur-xl backdrop-saturate-150 md:flex-row md:justify-between md:text-left dark:bg-ink-900/80">
             <div>
               <h3 className="text-2xl font-extrabold md:text-[1.75rem]">
                 Have a project in mind?

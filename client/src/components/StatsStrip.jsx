@@ -4,7 +4,7 @@ export default function StatsStrip() {
   return (
     <section aria-label="DevTech at a glance" className="pb-12 lg:pb-16">
       <div className="container">
-        <dl className="grid gap-3 border-y border-ink-200 py-6 dark:border-white/10 sm:grid-cols-3 sm:gap-6 sm:py-8">
+        <dl className="grid gap-3 rounded-2xl border border-white/70 bg-white/60 py-6 shadow-card backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/[0.04] sm:grid-cols-3 sm:gap-6 sm:py-8">
           {companyStats.map((stat) => (
             <div
               key={stat.label}

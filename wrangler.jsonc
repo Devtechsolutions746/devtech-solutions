@@ -28,6 +28,9 @@
     "MAIL_FROM": "notifications@devtechsolution.co.in",
     "ALLOWED_ORIGINS": "https://devtechsolution.co.in,https://www.devtechsolution.co.in,http://localhost:5173"
   },
+  "ai": {
+    "binding": "AI"
+  },
   "workers_dev": true,
   "routes": [
     {

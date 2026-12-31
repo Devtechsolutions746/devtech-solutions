@@ -19,7 +19,7 @@ export default function FloatingActions() {
               exit={{ opacity: 0, scale: 0.6, y: 10 }}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Back to top"
-              className="glass inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-700 shadow-lift transition hover:text-brand-500 dark:text-white"
+              className="glass inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/60 text-ink-700 shadow-lift transition hover:text-brand-500 dark:border-white/15 dark:text-white"
             >
               <ArrowUp size={18} />
             </motion.button>
@@ -34,7 +34,7 @@ export default function FloatingActions() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 bottom-0 z-[60] grid min-h-16 grid-cols-2 gap-2 border-t border-ink-200 bg-white/95 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-lift backdrop-blur-xl dark:border-white/10 dark:bg-ink-950/95 md:hidden"
+            className="fixed inset-x-0 bottom-0 z-[60] grid min-h-16 grid-cols-2 gap-2 border-t border-white/60 bg-white/70 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-lift backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-ink-950/80 md:hidden"
           >
             <a
               href={`tel:${site.phone.replace(/\s/g, '')}`}

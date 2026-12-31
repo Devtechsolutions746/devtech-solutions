@@ -71,8 +71,8 @@
   }
 
   .glass {
-    @apply rounded-2xl border border-ink-200/80 bg-white/70 backdrop-blur-xl
-      dark:border-white/10 dark:bg-white/[0.04];
+    @apply rounded-2xl border border-white/70 bg-white/60 backdrop-blur-2xl backdrop-saturate-150
+      dark:border-white/10 dark:bg-white/[0.06];
   }
 
   .btn {

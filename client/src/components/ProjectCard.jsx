@@ -5,7 +5,7 @@ export default function ProjectCard({ project, featured = false }) {
   return (
     <Link
       to={`/work/${project.slug}`}
-      className={`surface card-hover group relative flex h-full min-h-0 flex-col overflow-hidden ${
+      className={`card-hover group relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-white/70 bg-white/60 shadow-card backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/[0.04] ${
         featured ? 'lg:flex-row' : ''
       }`}
     >

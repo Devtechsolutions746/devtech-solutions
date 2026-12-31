@@ -6,7 +6,7 @@ export default function ServiceCard({ service, index = 0 }) {
   return (
     <Link
       to={`/services/${service.slug}`}
-      className="surface card-hover group relative flex h-full flex-col overflow-hidden p-6"
+      className="card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/70 bg-white/60 p-6 shadow-card backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/[0.04]"
     >
       <span
         className={`pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br ${service.accent} opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-25`}

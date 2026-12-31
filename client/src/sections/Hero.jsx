@@ -81,7 +81,7 @@ export default function Hero() {
           className="relative lg:col-span-5"
         >
           <div className="pointer-events-none absolute -inset-5 rounded-[2rem] bg-brand-soft opacity-80 blur-2xl" />
-          <div className="surface relative rounded-2xl p-6 shadow-lift sm:p-8">
+          <div className="relative rounded-2xl border border-white/70 bg-white/60 p-6 shadow-lift backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/[0.06] sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700 dark:text-brand-300">
               Project support
             </p>

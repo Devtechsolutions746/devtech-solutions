@@ -87,9 +87,9 @@ export default function AIChatAssistant() {
         <section
           role="dialog"
           aria-label="DevTech AI assistant"
-          className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-2 right-2 z-[80] flex max-h-[calc(100dvh-9rem)] w-auto flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-lift dark:border-white/10 dark:bg-ink-900 sm:left-auto sm:right-4 sm:w-[calc(100vw-2rem)] sm:max-w-sm md:bottom-24 md:max-h-[calc(100dvh-8rem)]"
+          className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] left-2 right-2 z-[80] flex max-h-[calc(100dvh-9rem)] w-auto flex-col overflow-hidden rounded-2xl border border-white/70 bg-white/80 shadow-lift backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10 dark:bg-ink-900/85 sm:left-auto sm:right-4 sm:w-[calc(100vw-2rem)] sm:max-w-sm md:bottom-24 md:max-h-[calc(100dvh-8rem)]"
         >
-          <header className="flex items-center justify-between gap-3 border-b border-ink-200 px-4 py-3 dark:border-white/10">
+          <header className="flex items-center justify-between gap-3 border-b border-white/60 px-4 py-3 dark:border-white/10">
             <div className="flex min-w-0 items-center gap-3">
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300">
                 <Sparkles size={19} aria-hidden="true" />
@@ -110,7 +110,7 @@ export default function AIChatAssistant() {
           </header>
 
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
-            <p className="max-w-[90%] rounded-2xl rounded-tl-sm bg-ink-100 px-3.5 py-3 text-sm leading-5 text-ink-800 dark:bg-white/10 dark:text-ink-100">
+            <p className="max-w-[90%] rounded-2xl rounded-tl-sm border border-white/60 bg-white/70 px-3.5 py-3 text-sm leading-5 text-ink-800 backdrop-blur-sm dark:border-white/10 dark:bg-white/10 dark:text-ink-100">
               {WELCOME_MESSAGE}
             </p>
             {messages.map((message, index) => (
@@ -119,7 +119,7 @@ export default function AIChatAssistant() {
                 className={`max-w-[90%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-3 text-sm leading-5 ${
                   message.role === 'user'
                     ? 'ml-auto rounded-tr-sm bg-brand-600 text-white'
-                    : 'rounded-tl-sm bg-ink-100 text-ink-800 dark:bg-white/10 dark:text-ink-100'
+                    : 'rounded-tl-sm border border-white/60 bg-white/70 text-ink-800 backdrop-blur-sm dark:border-white/10 dark:bg-white/10 dark:text-ink-100'
                 }`}
               >
                 {message.content}
@@ -146,7 +146,7 @@ export default function AIChatAssistant() {
                     key={suggestion}
                     type="button"
                     onClick={() => sendMessage(suggestion)}
-                    className="min-h-10 rounded-full border border-ink-200 px-3 py-2 text-left text-xs font-medium text-ink-700 hover:border-brand-400 dark:border-white/15 dark:text-ink-200"
+                    className="min-h-10 rounded-full border border-white/70 bg-white/60 px-3 py-2 text-left text-xs font-medium text-ink-700 backdrop-blur-sm transition hover:border-brand-400 hover:bg-white/90 dark:border-white/15 dark:bg-white/5 dark:text-ink-200"
                   >
                     {suggestion}
                   </button>
@@ -156,7 +156,7 @@ export default function AIChatAssistant() {
             <div ref={endRef} />
           </div>
 
-          <form onSubmit={submit} className="border-t border-ink-200 p-3 dark:border-white/10">
+          <form onSubmit={submit} className="border-t border-white/60 p-3 dark:border-white/10">
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}

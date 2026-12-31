@@ -23,7 +23,7 @@ export default function Modal({ open, onClose, title, subtitle, children, size =
           exit={{ opacity: 0 }}
         >
           <div
-            className="absolute inset-0 bg-ink-950/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink-950/50 backdrop-blur-md"
             onClick={onClose}
             role="presentation"
           />
@@ -37,7 +37,7 @@ export default function Modal({ open, onClose, title, subtitle, children, size =
             exit={{ opacity: 0, y: 30, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 360, damping: 32 }}
             className={`relative flex max-h-[92vh] w-full ${width} flex-col overflow-hidden rounded-t-3xl border
-              border-ink-200 bg-white shadow-lift sm:rounded-2xl dark:border-white/10 dark:bg-ink-900`}
+              border-white/70 bg-white/80 shadow-lift backdrop-blur-2xl backdrop-saturate-150 sm:rounded-2xl dark:border-white/10 dark:bg-ink-900/90`}
           >
             <div className="flex items-start justify-between gap-4 border-b border-ink-200 p-5 dark:border-white/10">
               <div>

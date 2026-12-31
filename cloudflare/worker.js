@@ -6,7 +6,7 @@ const RATE_LIMIT = 30;
 const CHAT_RATE_LIMIT = 8;
 const CHAT_MAX_MESSAGES = 10;
 const CHAT_MAX_MESSAGE_LENGTH = 1200;
-const CHAT_MODEL = 'meta-llama-3-1-8b-instruct';
+const CHAT_MODEL = '@cf/meta/llama-3.1-8b-instruct';
 const CHAT_SYSTEM_PROMPT = `You are the website assistant for DevTech Solutions, a digital transformation and software solutions company in Chhatrapati Sambhajinagar, Maharashtra, India.
 Help visitors understand services, suggested price ranges, the development process, and how to contact the team. Be concise, friendly, and honest.
 Core services include custom software, ERP and CRM, SaaS/MVP development, WhatsApp and AI automation, cloud/DevOps, software modernization, technical consulting, white-label development, and maintenance/rescue.
@@ -168,10 +168,6 @@ async function handleChat(request, env) {
   if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) {
     return json({ error: 'Content-Type must be application/json' }, 415);
   }
-  if (!env.NEON_AI_GATEWAY_BASE_URL || !env.NEON_AI_GATEWAY_TOKEN) {
-    return json({ error: 'The AI assistant is not configured yet. Please contact DevTech directly.' }, 503);
-  }
-
   const parsed = await readJson(request);
   if (parsed.error) return json({ error: parsed.error }, parsed.status);
 
@@ -188,48 +184,15 @@ async function handleChat(request, env) {
       return json({ error: 'You have reached the chat limit. Please try again later or contact us.' }, 429);
     }
 
-    const gatewayBaseUrl = new URL(env.NEON_AI_GATEWAY_BASE_URL);
-    if (gatewayBaseUrl.protocol !== 'https:') {
-      console.error('Neon AI Gateway URL must use HTTPS.');
-      return json({ error: 'The AI assistant is temporarily unavailable. Please contact us instead.' }, 503);
-    }
-
-    const gatewayResponse = await fetch(new URL('/v1/chat/completions', gatewayBaseUrl), {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${env.NEON_AI_GATEWAY_TOKEN}`,
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: CHAT_MODEL,
-        messages: [{ role: 'system', content: CHAT_SYSTEM_PROMPT }, ...messages],
-        max_tokens: 400,
-        temperature: 0.4,
-      }),
-      signal: AbortSignal.timeout(25_000),
+    const aiResponse = await env.AI.run(CHAT_MODEL, {
+      messages: [{ role: 'system', content: CHAT_SYSTEM_PROMPT }, ...messages],
+      max_tokens: 400,
+      temperature: 0.4,
     });
 
-    if (!gatewayResponse.ok) {
-      console.error(`Neon AI Gateway returned HTTP ${gatewayResponse.status}.`);
-      if (gatewayResponse.status === 403) {
-        return json({
-          error: 'The AI assistant is waiting for Neon AI Gateway credits. Please use the contact page in the meantime.',
-        }, 503);
-      }
-      return json({ error: 'The AI assistant is temporarily unavailable. Please try again later.' }, 502);
-    }
-
-    let gatewayResult;
-    try {
-      gatewayResult = await gatewayResponse.json();
-    } catch (error) {
-      console.error('Neon AI Gateway returned invalid JSON:', error);
-      return json({ error: 'The AI assistant returned an unreadable response. Please try again.' }, 502);
-    }
-
-    const reply = gatewayResult.choices?.[0]?.message?.content;
+    const reply = aiResponse?.response;
     if (typeof reply !== 'string' || !reply.trim()) {
-      console.error('Neon AI Gateway response did not contain a text reply.');
+      console.error('Workers AI response did not contain a text reply:', aiResponse);
       return json({ error: 'The AI assistant could not answer that. Please try again.' }, 502);
     }
     return json({ reply: reply.trim().slice(0, 5000) });

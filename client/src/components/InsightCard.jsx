@@ -5,7 +5,7 @@ export default function InsightCard({ insight }) {
   return (
     <Link
       to={`/insights/${insight.slug}`}
-      className="surface card-hover group flex h-full flex-col overflow-hidden"
+      className="card-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-white/70 bg-white/60 shadow-card backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/[0.04]"
     >
       <div className="aspect-[16/10] overflow-hidden bg-ink-100 dark:bg-white/5">
         <img
